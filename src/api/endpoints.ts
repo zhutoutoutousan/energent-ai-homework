@@ -1,8 +1,9 @@
 /**
  * Single place where HTTP paths live (official contract, ground truth §8).
  *
- * Every path is relative to `<base>/api/` — the official mock backend (MSW
- * service worker) intercepts same-origin `/api/*` requests.
+ * Every path is relative to `/api/` — the official mock backend (MSW service
+ * worker) intercepts same-origin `/api/*` requests at the origin root, also when
+ * the app itself is hosted under a Vite `base` sub-path.
  */
 export const endpoints = {
   conversations: 'conversations',
@@ -33,10 +34,14 @@ export const endpoints = {
   },
 } as const;
 
-/** Builds an absolute, same-origin URL under `<base>/api/`. */
+/**
+ * Builds an absolute, same-origin URL under `/api/`. API paths stay at the origin
+ * root regardless of Vite's `base`: the vendored mock backend matches `/api/...`
+ * on the request pathname, and the service worker registered under the base still
+ * intercepts these requests from the controlled page.
+ */
 export function apiUrl(path: string): string {
-  const base = import.meta.env.BASE_URL || '/';
-  const normalized = `${base.replace(/\/+$/, '')}/api/${path.replace(/^\/+/, '')}`;
+  const normalized = `/api/${path.replace(/^\/+/, '')}`;
   const origin =
     typeof window !== 'undefined' && window.location.origin !== 'null'
       ? window.location.origin
