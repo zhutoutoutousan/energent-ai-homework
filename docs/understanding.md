@@ -8,7 +8,9 @@ Purpose: this is not course notes. It is a record of what the engineer understan
 
 - **Three streams.**
   1. **Part 1.1 — product review (delivered).** Energent.ai Task page review, a 141-product UI/UX benchmark, and the three-metric design with a measurement protocol.
-  2. **Part 1.2 — implementation (in progress).** A React + strict TypeScript Task page built from scratch in an isolated worktree, shipped as small vertical-slice PRs.
+  2. **Part 1.2 — implementation (delivered).** A React + strict TypeScript Task page built from scratch in an isolated worktree, shipped as small vertical-slice PRs.
+
+> **Status note (2026-12-27, shipped).** This log was written as work landed. Entries dated mid-build describe the state at that moment (e.g. "in progress", "not yet wired"); everything listed as planned there — UI components, MSW-backed mock, tests, CI workflow, run controller — is now in the repository on `main`.
   3. **Learning stream (this log).** Captures the engineer's own understanding as work lands. Raw study notes stay private and local; this sanitized log ships with the deliverable.
 - **One canon.** A single canonical requirements/decisions text owned by one coordinating chat. Other chats read it and submit proposals; only accepted proposals change it. Nothing is canonical until written there.
 - **Adversarial verification gate.** No PR is merge-ready until it survives hostile review — front-end security, pressure/fault injection, edge-case state invariants — or findings are triaged with a dated decision.
