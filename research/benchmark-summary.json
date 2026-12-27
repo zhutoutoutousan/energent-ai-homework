@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T06:20:02.734Z",
+  "generatedAt": "2026-12-27T00:00:00.000Z",
   "sourceFiles": [
     "coding_observability.csv",
     "computer_task_apps.csv",
@@ -8,85 +8,103 @@
     "workflow_builders.csv"
   ],
   "rawRows": 149,
-  "excludedEnergentRows": [],
+  "energentExclusion": {
+    "rule": "anchored: product/vendor starts with Energent(.ai), vendor starts with Cambio Corp, or URL host is energent.ai / *.energent.ai",
+    "excludedRows": []
+  },
+  "dedupePolicy": "loose product-name key; keep highest confidence, then richest row (most characters), then file/row order",
   "duplicatesRemoved": [
     [
-      "ChatGPT agent (Operator successor) (OpenAI, computer_task_apps.csv)",
-      "ChatGPT (ChatGPT Work) (OpenAI, general_agents.csv)"
+      "ChatGPT (ChatGPT Work) (OpenAI, general_agents.csv)",
+      "ChatGPT agent (Operator successor) (OpenAI, computer_task_apps.csv)"
     ],
     [
-      "Claude (Analysis tool and Artifacts) (Anthropic, data_analysis.csv)",
-      "Claude (incl. Cowork and Duet) (Anthropic, general_agents.csv)"
+      "Gemini (Tasks in Gemini, Spark) (Google, general_agents.csv)",
+      "Gemini agent (Tasks in Gemini, ex-Project Mariner) (Google, computer_task_apps.csv)"
     ],
     [
-      "Gemini agent (Tasks in Gemini, ex-Project Mariner) (Google, computer_task_apps.csv)",
-      "Gemini (Tasks in Gemini, Spark) (Google, general_agents.csv)"
+      "Perplexity Comet (Perplexity AI, general_agents.csv)",
+      "Perplexity Comet (Perplexity, computer_task_apps.csv)"
     ],
     [
-      "Perplexity Comet (Perplexity, computer_task_apps.csv)",
-      "Perplexity Comet (Perplexity AI, general_agents.csv)"
+      "Manus (Manus AI, general_agents.csv)",
+      "Manus (Browser Operator / Cloud Computer) (Manus (Butterfly Effect), computer_task_apps.csv)"
     ],
     [
-      "Manus (Browser Operator / Cloud Computer) (Manus (Butterfly Effect), computer_task_apps.csv)",
-      "Manus (Manus AI, general_agents.csv)"
+      "Genspark (Super Agent) (MainFunc, general_agents.csv)",
+      "Genspark Super Agent (Autopilot browser) (MainFunc (Genspark), computer_task_apps.csv)"
     ],
     [
-      "Genspark Super Agent (Autopilot browser) (MainFunc (Genspark), computer_task_apps.csv)",
-      "Genspark (Super Agent) (MainFunc, general_agents.csv)"
+      "Fellou (Fellou, general_agents.csv)",
+      "Fellou (Fellou AI, computer_task_apps.csv)"
     ],
     [
-      "Notion AI (Notion Agent) (Notion, computer_task_apps.csv)",
-      "Notion AI Agents (Notion, general_agents.csv)"
+      "Notion AI Agents (Notion, general_agents.csv)",
+      "Notion AI (Notion Agent) (Notion, computer_task_apps.csv)"
     ],
     [
-      "Fellou (Fellou AI, computer_task_apps.csv)",
-      "Fellou (Fellou, general_agents.csv)"
+      "Claude (incl. Cowork and Duet) (Anthropic, general_agents.csv)",
+      "Claude (Analysis tool and Artifacts) (Anthropic, data_analysis.csv)"
     ]
   ],
   "mergedUniqueProducts": 141,
+  "countingUnit": "benchmark entries: one row per deduped product name after loose-name dedupe; brand families can contribute several entries",
   "categories": {
-    "AI Data Analysis & Analytics Assistants": 32,
+    "AI Data Analysis & Analytics Assistants": 31,
+    "General-Purpose AI Agent Workspaces": 29,
     "Workflow Automation & Agent Builders": 28,
-    "General-Purpose AI Agent Workspaces": 21,
     "Coding Agents & IDE Agent Panels": 18,
-    "Browser & Computer-Use Agents": 15,
-    "AI Task & Project Management": 15,
-    "Agent Observability & Eval Tooling": 12
+    "AI Task & Project Management": 14,
+    "Agent Observability & Eval Tooling": 12,
+    "Browser & Computer-Use Agents": 9
   },
   "confidence": {
-    "high": 48,
-    "medium": 86,
+    "high": 54,
+    "medium": 80,
     "low": 7
   },
-  "uniqueSourceHosts": 125,
+  "uniqueSourceHosts": 124,
+  "unsourcedRowCount": 9,
+  "unsourcedRows": [
+    "Trae",
+    "Augment Code",
+    "Comet Opik",
+    "Galileo AI",
+    "LangWatch",
+    "Microsoft 365 Copilot in Excel",
+    "Gemini in Google Sheets",
+    "Rows AI",
+    "Microsoft Power BI (Copilot)"
+  ],
+  "mobileClassifier": "heuristic keyword rules over mobile_support (negation/uncertainty aware); approximate",
   "mobileSupport": {
-    "nativeApp": 60,
-    "mobileWebOnly": 43,
-    "noneOrUnknown": 28,
-    "other": 10
+    "nativeApp": 50,
+    "mobileWebOnly": 38,
+    "noneOrUnknown": 48,
+    "other": 5
   },
   "patterns": {
     "streaming_output": {
-      "count": 30,
-      "pct": 21.3,
+      "count": 29,
+      "pct": 20.6,
       "byCategory": {
-        "Coding Agents & IDE Agent Panels": 9,
         "Agent Observability & Eval Tooling": 1,
-        "AI Data Analysis & Analytics Assistants": 16,
+        "AI Data Analysis & Analytics Assistants": 15,
+        "Coding Agents & IDE Agent Panels": 9,
         "General-Purpose AI Agent Workspaces": 1,
         "Workflow Automation & Agent Builders": 3
       }
     },
     "plan_or_step_timeline": {
-      "count": 62,
-      "pct": 44,
+      "count": 59,
+      "pct": 41.8,
       "byCategory": {
-        "Coding Agents & IDE Agent Panels": 11,
         "Agent Observability & Eval Tooling": 3,
-        "Browser & Computer-Use Agents": 4,
-        "AI Task & Project Management": 8,
-        "AI Data Analysis & Analytics Assistants": 14,
-        "General-Purpose AI Agent Workspaces": 7,
+        "AI Data Analysis & Analytics Assistants": 13,
+        "AI Task & Project Management": 7,
+        "Browser & Computer-Use Agents": 2,
+        "Coding Agents & IDE Agent Panels": 11,
+        "General-Purpose AI Agent Workspaces": 8,
         "Workflow Automation & Agent Builders": 15
       }
     },
@@ -94,84 +112,83 @@
       "count": 36,
       "pct": 25.5,
       "byCategory": {
-        "Coding Agents & IDE Agent Panels": 6,
-        "Browser & Computer-Use Agents": 4,
-        "AI Task & Project Management": 7,
         "AI Data Analysis & Analytics Assistants": 2,
-        "General-Purpose AI Agent Workspaces": 10,
+        "AI Task & Project Management": 6,
+        "Browser & Computer-Use Agents": 1,
+        "Coding Agents & IDE Agent Panels": 6,
+        "General-Purpose AI Agent Workspaces": 14,
         "Workflow Automation & Agent Builders": 7
       }
     },
     "pause_resume_steer_cancel": {
-      "count": 14,
-      "pct": 9.9,
+      "count": 13,
+      "pct": 9.2,
       "byCategory": {
+        "Browser & Computer-Use Agents": 2,
         "Coding Agents & IDE Agent Panels": 1,
-        "Browser & Computer-Use Agents": 7,
-        "General-Purpose AI Agent Workspaces": 3,
+        "General-Purpose AI Agent Workspaces": 7,
         "Workflow Automation & Agent Builders": 3
       }
     },
     "citations_or_sources": {
-      "count": 17,
-      "pct": 12.1,
+      "count": 14,
+      "pct": 9.9,
       "byCategory": {
+        "AI Data Analysis & Analytics Assistants": 5,
+        "Browser & Computer-Use Agents": 1,
         "Coding Agents & IDE Agent Panels": 1,
-        "Browser & Computer-Use Agents": 2,
-        "AI Task & Project Management": 1,
-        "AI Data Analysis & Analytics Assistants": 6,
         "General-Purpose AI Agent Workspaces": 5,
         "Workflow Automation & Agent Builders": 2
       }
     },
     "verification_or_audit": {
-      "count": 27,
-      "pct": 19.1,
+      "count": 26,
+      "pct": 18.4,
       "byCategory": {
-        "Coding Agents & IDE Agent Panels": 1,
         "Agent Observability & Eval Tooling": 1,
-        "Browser & Computer-Use Agents": 4,
-        "AI Task & Project Management": 1,
         "AI Data Analysis & Analytics Assistants": 4,
+        "AI Task & Project Management": 1,
+        "Browser & Computer-Use Agents": 3,
+        "Coding Agents & IDE Agent Panels": 1,
         "General-Purpose AI Agent Workspaces": 8,
         "Workflow Automation & Agent Builders": 8
       }
     },
     "approval_or_human_in_loop": {
-      "count": 54,
-      "pct": 38.3,
+      "count": 55,
+      "pct": 39,
       "byCategory": {
-        "Coding Agents & IDE Agent Panels": 13,
-        "Browser & Computer-Use Agents": 6,
-        "AI Task & Project Management": 8,
         "AI Data Analysis & Analytics Assistants": 1,
-        "General-Purpose AI Agent Workspaces": 16,
+        "AI Task & Project Management": 8,
+        "Browser & Computer-Use Agents": 3,
+        "Coding Agents & IDE Agent Panels": 13,
+        "General-Purpose AI Agent Workspaces": 20,
         "Workflow Automation & Agent Builders": 10
       }
     },
     "artifacts_or_deliverables": {
-      "count": 73,
-      "pct": 51.8,
+      "count": 74,
+      "pct": 52.5,
       "byCategory": {
-        "Coding Agents & IDE Agent Panels": 2,
         "Agent Observability & Eval Tooling": 6,
-        "Browser & Computer-Use Agents": 6,
-        "AI Task & Project Management": 3,
-        "AI Data Analysis & Analytics Assistants": 28,
-        "General-Purpose AI Agent Workspaces": 14,
+        "AI Data Analysis & Analytics Assistants": 27,
+        "AI Task & Project Management": 2,
+        "Browser & Computer-Use Agents": 3,
+        "Coding Agents & IDE Agent Panels": 2,
+        "General-Purpose AI Agent Workspaces": 20,
         "Workflow Automation & Agent Builders": 14
       }
     },
     "templates_or_gallery": {
-      "count": 93,
-      "pct": 66,
+      "count": 91,
+      "pct": 64.5,
       "byCategory": {
-        "Coding Agents & IDE Agent Panels": 10,
         "Agent Observability & Eval Tooling": 5,
-        "Browser & Computer-Use Agents": 7,
-        "AI Task & Project Management": 11,
-        "AI Data Analysis & Analytics Assistants": 29,
-        "General-Purpose AI Agent Workspaces": 9,
+        "AI Data Analysis & Analytics Assistants": 28,
+        "AI Task & Project Management": 10,
+        "Browser & Computer-Use Agents": 3,
+        "Coding Agents & IDE Agent Panels": 10,
+        "General-Purpose AI Agent Workspaces": 13,
         "Workflow Automation & Agent Builders": 22
       }
     },
@@ -179,34 +196,33 @@
       "count": 107,
       "pct": 75.9,
       "byCategory": {
-        "Coding Agents & IDE Agent Panels": 15,
         "Agent Observability & Eval Tooling": 5,
-        "Browser & Computer-Use Agents": 11,
-        "AI Task & Project Management": 12,
-        "AI Data Analysis & Analytics Assistants": 32,
-        "General-Purpose AI Agent Workspaces": 18,
+        "AI Data Analysis & Analytics Assistants": 31,
+        "AI Task & Project Management": 11,
+        "Browser & Computer-Use Agents": 6,
+        "Coding Agents & IDE Agent Panels": 15,
+        "General-Purpose AI Agent Workspaces": 25,
         "Workflow Automation & Agent Builders": 14
       }
     },
     "voice_input": {
-      "count": 5,
-      "pct": 3.5,
+      "count": 4,
+      "pct": 2.8,
       "byCategory": {
-        "Browser & Computer-Use Agents": 1,
         "AI Task & Project Management": 2,
         "General-Purpose AI Agent Workspaces": 1,
         "Workflow Automation & Agent Builders": 1
       }
     },
     "memory": {
-      "count": 21,
-      "pct": 14.9,
+      "count": 22,
+      "pct": 15.6,
       "byCategory": {
-        "Coding Agents & IDE Agent Panels": 2,
-        "Browser & Computer-Use Agents": 1,
-        "AI Task & Project Management": 2,
         "AI Data Analysis & Analytics Assistants": 2,
-        "General-Purpose AI Agent Workspaces": 4,
+        "AI Task & Project Management": 2,
+        "Browser & Computer-Use Agents": 1,
+        "Coding Agents & IDE Agent Panels": 2,
+        "General-Purpose AI Agent Workspaces": 5,
         "Workflow Automation & Agent Builders": 10
       }
     },
@@ -214,56 +230,55 @@
       "count": 8,
       "pct": 5.7,
       "byCategory": {
-        "Coding Agents & IDE Agent Panels": 1,
         "Agent Observability & Eval Tooling": 1,
-        "Browser & Computer-Use Agents": 2,
-        "General-Purpose AI Agent Workspaces": 2,
+        "Browser & Computer-Use Agents": 1,
+        "Coding Agents & IDE Agent Panels": 1,
+        "General-Purpose AI Agent Workspaces": 3,
         "Workflow Automation & Agent Builders": 2
       }
     },
     "usage_cost_transparency": {
-      "count": 18,
-      "pct": 12.8,
+      "count": 20,
+      "pct": 14.2,
       "byCategory": {
-        "Coding Agents & IDE Agent Panels": 2,
         "Agent Observability & Eval Tooling": 1,
-        "Browser & Computer-Use Agents": 2,
         "AI Task & Project Management": 3,
-        "General-Purpose AI Agent Workspaces": 2,
+        "Browser & Computer-Use Agents": 1,
+        "Coding Agents & IDE Agent Panels": 2,
+        "General-Purpose AI Agent Workspaces": 5,
         "Workflow Automation & Agent Builders": 8
       }
     },
     "notifications_or_alerts": {
-      "count": 4,
-      "pct": 2.8,
+      "count": 3,
+      "pct": 2.1,
       "byCategory": {
-        "Browser & Computer-Use Agents": 1,
         "AI Task & Project Management": 1,
         "Workflow Automation & Agent Builders": 2
       }
     },
     "multi_agent_or_orchestration": {
-      "count": 17,
-      "pct": 12.1,
+      "count": 18,
+      "pct": 12.8,
       "byCategory": {
-        "Coding Agents & IDE Agent Panels": 1,
         "Agent Observability & Eval Tooling": 2,
-        "Browser & Computer-Use Agents": 2,
-        "AI Task & Project Management": 2,
         "AI Data Analysis & Analytics Assistants": 2,
-        "General-Purpose AI Agent Workspaces": 6,
+        "AI Task & Project Management": 2,
+        "Browser & Computer-Use Agents": 1,
+        "Coding Agents & IDE Agent Panels": 1,
+        "General-Purpose AI Agent Workspaces": 8,
         "Workflow Automation & Agent Builders": 2
       }
     },
     "browser_or_computer_use": {
-      "count": 33,
-      "pct": 23.4,
+      "count": 35,
+      "pct": 24.8,
       "byCategory": {
-        "Coding Agents & IDE Agent Panels": 6,
-        "Browser & Computer-Use Agents": 15,
-        "AI Task & Project Management": 1,
         "AI Data Analysis & Analytics Assistants": 3,
-        "General-Purpose AI Agent Workspaces": 5,
+        "AI Task & Project Management": 1,
+        "Browser & Computer-Use Agents": 9,
+        "Coding Agents & IDE Agent Panels": 6,
+        "General-Purpose AI Agent Workspaces": 13,
         "Workflow Automation & Agent Builders": 3
       }
     },
@@ -271,12 +286,12 @@
       "count": 49,
       "pct": 34.8,
       "byCategory": {
-        "Coding Agents & IDE Agent Panels": 8,
         "Agent Observability & Eval Tooling": 3,
-        "Browser & Computer-Use Agents": 3,
+        "AI Data Analysis & Analytics Assistants": 17,
         "AI Task & Project Management": 2,
-        "AI Data Analysis & Analytics Assistants": 18,
-        "General-Purpose AI Agent Workspaces": 5,
+        "Browser & Computer-Use Agents": 3,
+        "Coding Agents & IDE Agent Panels": 8,
+        "General-Purpose AI Agent Workspaces": 6,
         "Workflow Automation & Agent Builders": 10
       }
     }

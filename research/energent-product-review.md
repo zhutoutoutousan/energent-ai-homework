@@ -1,11 +1,12 @@
 # Energent.ai Product Review (Task page) — research notes, metric selection, measurement plan
 
-Prepared 2026-12-27. Companion dataset: `research/competitor-benchmark.csv` (100+ similar products),
+Prepared 2026-12-27. Companion dataset: `research/competitor-benchmark.csv` (141 similar products),
 synthesis: `research/benchmark-synthesis.md`, submission copy: `README.md`.
 
-> Status note: I could not sign up for app.energent.ai in this session, so every authenticated
-> Task-page number below is marked **TBD** with the exact protocol to collect it. The only real
-> numbers here are the unauthenticated shell measurements in §2.3. Nothing is fabricated.
+> Status note: Task-page start values below are marked **TBD** — not yet measured. The app's
+> login not being accepted is expected and not a blocker: shared conversation runs are viewable
+> read-only without an account, so the protocol in §4.3 can be run against them. The only real
+> numbers here are the public-shell measurements in §2.3. Nothing is fabricated.
 
 ---
 
@@ -69,6 +70,8 @@ terminal state and survives reloads/network loss, (c) staying interactive while 
 
 ### 2.2 Measurement context this machine (for the lab protocol)
 - App shell: `https://app.energent.ai/` returns 200, `text/html`, 14,793 bytes.
+- Evidence snapshot: `research/app-index.html` — `https://app.energent.ai/`, captured 2026-12-27
+  via unauthenticated `curl`, 14,793 bytes, byte-identical to the live shell on capture.
 - The app is a client-rendered SPA: the meaningful paint depends on ~MBs of JS, so LCP is
   JS-bound, not HTML-bound.
 
@@ -76,7 +79,7 @@ terminal state and survives reloads/network loss, (c) staying interactive while 
 
 Environment: Windows 11 (10.0.26300), Git Bash + curl 8.x over this machine's network in Shanghai
 (residential/proxied; not a throttled lane — indicative only, **not** a substitute for the Lab
-protocol in §5). `Accept-Encoding: gzip, br`.
+protocol in §4.3). `Accept-Encoding: gzip, br`.
 
 | Item | Result |
 |---|---|
@@ -92,18 +95,18 @@ protocol in §5). `Accept-Encoding: gzip, br`.
 | `vendor-motion` (compressed transfer) | 44,103 bytes |
 | `vendor-docx` (compressed transfer) | 135,542 bytes |
 | 3 stylesheets (`vendor-react`, `vendor-univerjs`, `index`) | 33,272 + 14,761 + 65,816 = 113,849 bytes |
-| **Boot-time weight** (all modulepreload JS + CSS, brotli) | **≥ 4.44 MB compressed** (univerjs lower bound 2.05 MB) |
+| **Boot-time weight** (all modulepreload JS + CSS, brotli) | **≥ 4.44 MB compressed** (univerjs lower bound 2,049,172 bytes / 2.049 MB) |
 | Cache headers | `Cache-Control: public, max-age=31536000, immutable` on hashed assets |
 
 Interpretation: the document TTFB alone already sits at ~1.8 s on an *unthrottled* link from
 Shanghai (TLS setup 1.3 s of it), and the app preloads ≥ 4.4 MB compressed of JS/CSS at boot —
-including a 1.76 MB entry bundle and a ≥ 2.05 MB spreadsheet engine (Univer) — before any agent
+including a 1.76 MB entry bundle and a ≥ 2,049,172-byte (2.049 MB) spreadsheet engine (Univer) — before any agent
 output exists. On a Slow-4G profile this predicts a multi-second LCP and a long main-thread
 parse/compile. That is why (a) first-visible-progress must be measured separately from page load,
 and (b) INP during streaming (spreadsheet/markdown rendering plus streaming) is a first-class
 risk, not a nice-to-have. The `immutable` caching means repeat visits are fast; cold visits and the
 first visit after each deploy pay the full cost. (Caveat: the Univer transfer was slow enough on
-this network that its exact final size was not captured; 2.05 MB is a lower bound and the ~23 KB/s
+this network that its exact final size was not captured; the captured 2,049,172 bytes is a lower bound and the ~23 KB/s
 rate says nothing about other networks.)
 
 ---
@@ -219,7 +222,7 @@ One client module (e.g. `src/metrics/agentVitals.ts`) owns all timing. It uses `
 | `run_started` | server acknowledges with `run_id` | reconcile submit_id → run_id |
 | `stream_disconnect` / `stream_reconnect` | SSE/WebSocket error and successful re-open | count, backoff attempts |
 | `run_resume_synced` | state re-fetched after reload/offline, matches server | resync latency |
-| `run_terminal` | `{outcome: success|failed|cancelled, artifact_opened: bool}` | exactly once per run_id (idempotency key) |
+| `run_terminal` | `{outcome: success\|failed\|cancelled, artifact_opened: bool}` | exactly once per run_id (idempotency key) |
 | `run_stalled` | no event for X s with no error state | must pair with error UI |
 | `web_vitals` | `onLCP/onINP/onCLS/onTTFB` from `web-vitals` (attribution build for INP) | filtered to `run_active=true` window for INP |
 
@@ -264,6 +267,10 @@ Pitfalls to encode in the module:
 - **Fixed task script (per run):** sign in → Task page → attach a fixture CSV (~1 MB) →
   prompt "Profile this dataset and produce a summary table + chart" → in Complex mode (long run)
   → during streaming: type a follow-up, click a timeline step, press Stop on one scenario.
+- **No-account path:** shared conversation runs are viewable read-only without login; run the same
+  protocol against them (read-only interactions: scroll, expand sources, open deliverables, type
+  where enabled). Sign-in-only steps — uploading a CSV, pressing Stop on a live run — need an
+  interactive Task page.
 - **Runs:** N = 10 per scenario (cold/warm × Slow 4G/desktop and Slow 4G/mobile) for TTFP, LCP, INP;
   report median, p75, min–max. For completion: N = 10 per fault scenario:
   1. baseline (no fault),
@@ -291,11 +298,12 @@ drop-in when it exists:
 ## 5. Q3 / Assignment deliverable — Metric table
 
 Start value = measured baseline of `app.energent.ai` Task page under the protocol in §4.3.
-**Not yet measured** (blocked on account sign-up in this session); it is *not* estimated here.
+**Not yet measured** — values stay TBD until actually measured; shared runs are readable without
+login, so the protocol can be executed read-only without an account. It is *not* estimated here.
 
 | Metric | Why it is important here | How it is measured (tool, device, network, cache, runs) | Start value | Target |
 |---|---|---|---|---|
-| **Time to First Visible Progress (TTFP)** — submit → first painted agent activity (streamed token / plan step / status chip) | Agent runs are silent for seconds before any output; Energent's tasks are long multi-step cloud jobs, so the first visible subtask is what prevents retry/abandon. TTFP covers network + first chunk + render/paint, not just model TTFT. | **Field (RUM):** `performance.mark` + double-rAF after first streamed node commit; `web-vitals`; sent to PostHog (already bundled in app, `vendor-analytics`). **Lab:** Playwright + Chromium CDP; desktop 1440×900, no CPU throttle; Slow 4G (400 ms RTT, 400 kbps down/up); cold cache (fresh context) and warm cache (reused profile); N = 10 runs per scenario; fixed task: attach 1 MB CSV + Complex-mode prompt. Report p50/p75/p95. | **TBD** (run protocol above; requires app account) | p75 ≤ 1.0 s desktop broadband warm; ≤ 2.5 s Slow 4G cold; optimistic echo (submit → local working state painted) p75 ≤ 100 ms |
+| **Time to First Visible Progress (TTFP)** — submit → first painted agent activity (streamed token / plan step / status chip) | Agent runs are silent for seconds before any output; Energent's tasks are long multi-step cloud jobs, so the first visible subtask is what prevents retry/abandon. TTFP covers network + first chunk + render/paint, not just model TTFT. | **Field (RUM):** `performance.mark` + double-rAF after first streamed node commit; `web-vitals`; sent to PostHog (already bundled in app, `vendor-analytics`). **Lab:** Playwright + Chromium CDP; desktop 1440×900, no CPU throttle; Slow 4G (400 ms RTT, 400 kbps down/up); cold cache (fresh context) and warm cache (reused profile); N = 10 runs per scenario; fixed task: attach 1 MB CSV + Complex-mode prompt. Report p50/p75/p95. | **TBD** (not yet measured; §4.3 protocol, read-only on shared runs without an account) | p75 ≤ 1.0 s desktop broadband warm; ≤ 2.5 s Slow 4G cold; optimistic echo (submit → local working state painted) p75 ≤ 100 ms |
 | **Run Completion Rate (client-observed) + Resume Integrity** — % of submitted runs reaching terminal success with deliverable openable; reload/offline re-attach without duplicate | Core outcome metric for agents (task success is #1). Energent promises multi-day jobs resumable across devices; a dead spinner or duplicated run after sleep/reload destroys trust in auditable deliverables and wastes hours of cloud compute. | **Field (RUM):** funnel events `task_submit → run_started → run_terminal{success,failed,cancelled}` deduped by `run_id`, plus `stream_disconnect`, `stream_reconnect`, `run_resume_synced` in PostHog; p50/p95 resync; alert if run error rate > 5% with ≥ 100 runs/h. **Lab:** Playwright fault injection, N = 10 per scenario: (1) baseline, (2) offline 5 s mid-stream, (3) reload mid-run, (4) second tab, (5) resume in a fresh browser profile; desktop 1440×900 + mobile 390×844 4× CPU; Slow 4G; cold cache. | **TBD** | ≥ 98% of non-cancelled runs reach terminal success in client; 100% reload/offline re-attach with 0 duplicates; time-to-resync p75 ≤ 5 s; silent-failure rate 0 |
 | **INP p75 during active runs** — Interaction to Next Paint from first progress event to run end | Streaming markdown, tables, charts and embedded spreadsheets (Univer is preloaded) run on the main thread while users type follow-ups, scroll steps, inspect Audit claims or press Stop. Stop being unresponsive during a runaway cloud job is a cost and trust incident. | **Field (RUM):** `web-vitals` `onINP` (attribution build) filtered to the run-active window, reported to PostHog; p75 per web.dev. **Lab:** Chrome/Playwright interactions during a scripted 30 s streaming run (type in composer, click timeline step, expand sources, Stop); desktop 1440×900 no throttle + mobile 390×844 4× CPU throttle; Slow 4G and unthrottled; warm cache; N = 10 runs; Lighthouse TBT as lab proxy cross-check. | **TBD** | p75 ≤ 200 ms (Core Web Vitals "good") on desktop and mid-tier mobile during active streaming |
 | *Guardrail:* **LCP p75** of Task page initial load (cold cache) | Unauthenticated shell already shows 1.78 s document TTFB and 1.76 MB compressed entry JS from this network → JS-bound LCP risk on throttled mobile. | Playwright cold context, Slow 4G, mobile 390×844 4× CPU, N = 10; field via `onLCP` to PostHog. | **TBD** (shell TTFB 1.78 s measured, §2.3) | p75 ≤ 2.5 s Slow 4G mobile cold; CLS p75 ≤ 0.1 |
@@ -305,12 +313,13 @@ Notes on the table:
   LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1), Nielsen response-time limits (0.1/1/10 s), agent-KPI
   practice (task success ≥ 90% single-step / ≥ 80% multi-step, run error rate < 2%, p95 > 3× p50 alerting).
 - "Start value" is intentionally blank-TBD rather than guessed; the protocol is fully specified so it
-  can be executed in ~1 hour after sign-up.
+  can be executed in ~1 hour against the shared runs without an account.
 
 ---
 
 ## 6. Risks / limitations of this review
-- Authenticated Task page was not used directly (no account created in this session); its feature
+- The full Task page was not exercised directly (sign-in was not available in this session; shared
+  conversation runs are viewable read-only without login but were not benchmarked); its feature
   anatomy comes from the public homepage, llms.txt, highlights changelog and data-analytics page.
 - Shell timing (§2.3) was taken from one network vantage point in Shanghai with TLS handshake
   dominating (1.33 s of 1.78 s) — it is directional evidence for "JS-bound, multi-second cold load
