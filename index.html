@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Energent.ai Task page — agent task control panel (Part 1.2 implementation)." />
+    <meta name="theme-color" content="#F4F7FA" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Energent · Task</title>
+    <script>
+      // Apply the persisted theme before first paint (no flash of wrong theme).
+      // Key and values match app.energent.ai: energent-ui-theme = light | dark | system.
+      (function () {
+        try {
+          var theme = localStorage.getItem('energent-ui-theme') || 'system';
+          var isDark =
+            theme === 'dark' ||
+            (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.add(isDark ? 'dark' : 'light');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#0F172A' : '#F4F7FA');
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
