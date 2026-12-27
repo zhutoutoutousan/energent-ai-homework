@@ -7,6 +7,10 @@ three frontend metrics for an agent product, and how to implement and measure th
 **Part 1.2** — the Task page itself: React + strict TypeScript, SSE run engine, very long
 histories, subagent cards, output files, 3D model preview, with the three metrics built in.
 
+**Check it online:** [Task page — public demo build](https://zhutoutoutousan.github.io/energent-task-page/) ·
+[How I work — the agent team, gates and QA loop explained](https://zhutoutoutousan.github.io/energent-task-page/hub/) ·
+[Production build repo](https://github.com/zhutoutoutousan/energent-task-page). The public demo build serves a clearly labelled synthetic dataset in place of the CORS-locked shared-run fixtures; the full app source is this repository.
+
 ![The hub as digital twin of the development process — overview](docs/media/hub-overview.png)
 
 ![Hub tour — Overview → Live agents → Backlog & claims → QA loop → Build & PR autonomy](docs/media/hub-tour.gif)
