@@ -1,0 +1,26 @@
+# Dependencies & build output (from Part 1.2 onward)
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Local environment
+.env
+.env.*
+
+# Test artifacts
+test-results/
+playwright-report/
+blob-report/
+
+# Local workspace tooling & non-deliverable notes
+hub/
+learning/
+
+# Private transcript archive — never committed here (see docs/process.md)
+archive/
+transcripts/
+*.jsonl
+
+# Internal workspace canon kept local only (see docs/process.md)
+ground-truth.md
