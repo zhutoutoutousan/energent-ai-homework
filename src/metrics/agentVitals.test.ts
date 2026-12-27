@@ -976,7 +976,17 @@ describe('initWebVitals', () => {
     webVitalsMocks.onLCP.mockClear();
     webVitalsMocks.onCLS.mockClear();
     webVitalsMocks.onTTFB.mockClear();
-    vi.stubGlobal('PerformanceObserver', class {});
+    vi.stubGlobal(
+      'PerformanceObserver',
+      class MockPerformanceObserver {
+        observe(): void {
+          // No-op stub; initWebVitals only checks that PerformanceObserver exists.
+        }
+        disconnect(): void {
+          // No-op stub.
+        }
+      },
+    );
   });
 
   it('registers INP with reportAllChanges and the other metrics once each', () => {

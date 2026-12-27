@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { questionItem, questionSpec } from '../../../test/factories';
+import { mustGet, questionItem, questionSpec } from '../../../test/factories';
 import { useRunStore } from '../../run/runStore';
 import { QuestionCard } from './QuestionCard';
 
@@ -46,19 +46,19 @@ describe('QuestionCard', () => {
     const submit = screen.getByTestId('question-submit');
     expect(submit).toBeDisabled();
     await user.click(submit);
-    expect(useRunStore.getState().answers['q1']).toBeUndefined();
+    expect(useRunStore.getState().answers.q1).toBeUndefined();
 
-    await user.click(radios[0] as HTMLElement);
+    await user.click(mustGet(radios, 0));
     expect(radios[0]).toHaveAttribute('aria-checked', 'true');
     expect(radios[1]).toHaveAttribute('aria-checked', 'false');
     expect(submit).toBeEnabled();
 
-    await user.click(radios[1] as HTMLElement);
+    await user.click(mustGet(radios, 1));
     expect(radios[0]).toHaveAttribute('aria-checked', 'false');
     expect(radios[1]).toHaveAttribute('aria-checked', 'true');
 
     // Clicking the selected option again clears the selection.
-    await user.click(radios[1] as HTMLElement);
+    await user.click(mustGet(radios, 1));
     expect(radios[1]).toHaveAttribute('aria-checked', 'false');
     expect(submit).toBeDisabled();
   });
@@ -89,7 +89,7 @@ describe('QuestionCard', () => {
     expect(screen.getByTestId('question-answer')).toHaveTextContent('Wheel-leg hybrid');
     expect(screen.queryByRole('button', { name: /Send answer/ })).toBeNull();
 
-    expect(useRunStore.getState().answers['q2']).toEqual([
+    expect(useRunStore.getState().answers.q2).toEqual([
       { question: 'Which leg mechanism?', answers: ['Wheel-leg hybrid'] },
     ]);
     const stored: unknown = JSON.parse(localStorage.getItem(ANSWERS_KEY) ?? 'null');
@@ -115,14 +115,14 @@ describe('QuestionCard', () => {
     // The fieldset implicitly exposes role "group" as well, so pick the inner one.
     const boxes = screen.getAllByRole('checkbox');
     expect(boxes).toHaveLength(3);
-    await user.click(boxes[0] as HTMLElement);
-    await user.click(boxes[1] as HTMLElement);
+    await user.click(mustGet(boxes, 0));
+    await user.click(mustGet(boxes, 1));
     expect(boxes[0]).toHaveAttribute('aria-checked', 'true');
     expect(boxes[1]).toHaveAttribute('aria-checked', 'true');
     expect(boxes[2]).toHaveAttribute('aria-checked', 'false');
 
     // Uncheck the first one — only the remaining selection is submitted.
-    await user.click(boxes[0] as HTMLElement);
+    await user.click(mustGet(boxes, 0));
     expect(boxes[0]).toHaveAttribute('aria-checked', 'false');
 
     await user.click(screen.getByTestId('question-submit'));
@@ -154,7 +154,7 @@ describe('QuestionCard', () => {
     await user.click(submit);
 
     expect(screen.getByTestId('question-answer')).toHaveTextContent('Use aluminium 6061');
-    expect(useRunStore.getState().answers['q4']).toEqual([
+    expect(useRunStore.getState().answers.q4).toEqual([
       { question: 'Anything else?', answers: ['Use aluminium 6061'] },
     ]);
   });
@@ -216,7 +216,7 @@ describe('QuestionCard', () => {
     expect(answer).toHaveTextContent('Aluminium');
     expect(answer).toHaveTextContent('Finish?');
     expect(answer).toHaveTextContent('Anodised');
-    expect(useRunStore.getState().answers['q6']).toEqual([
+    expect(useRunStore.getState().answers.q6).toEqual([
       { question: 'Material?', answers: ['Aluminium'] },
       { question: 'Finish?', answers: ['Anodised'] },
     ]);
@@ -237,7 +237,7 @@ describe('QuestionCard', () => {
     );
     await user.click(screen.getByRole('radio', { name: 'Yes' }));
     await user.click(screen.getByTestId('question-submit'));
-    expect(useRunStore.getState().answers['q7']).toEqual([{ question: 'First?', answers: ['Yes'] }]);
+    expect(useRunStore.getState().answers.q7).toEqual([{ question: 'First?', answers: ['Yes'] }]);
     expect(screen.getByTestId('question-answer')).not.toHaveTextContent('Second?');
   });
 

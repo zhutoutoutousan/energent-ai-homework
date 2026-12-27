@@ -249,28 +249,28 @@ describe('run state storage failure safety', () => {
 
     storage.failModes.clear();
     storage.failModes.add('set');
-    expect(() => saveRunState(runState(), storage)).not.toThrow();
-    expect(() => setActiveRunId('conv_1', 'run_1', storage)).not.toThrow();
-    expect(() => saveConversationRunIds('conv_1', ['run_1'], storage)).not.toThrow();
-    expect(() => saveQuestionAnswers({ a: [{ question: 'q', answers: ['a'] }] }, storage)).not.toThrow();
+    expect(() => { saveRunState(runState(), storage); }).not.toThrow();
+    expect(() => { setActiveRunId('conv_1', 'run_1', storage); }).not.toThrow();
+    expect(() => { saveConversationRunIds('conv_1', ['run_1'], storage); }).not.toThrow();
+    expect(() => { saveQuestionAnswers({ a: [{ question: 'q', answers: ['a'] }] }, storage); }).not.toThrow();
 
     storage.failModes.clear();
     storage.failModes.add('remove');
-    expect(() => deleteRunState('run_1', storage)).not.toThrow();
-    expect(() => clearActiveRunId('conv_1', 'run_1', storage)).not.toThrow();
+    expect(() => { deleteRunState('run_1', storage); }).not.toThrow();
+    expect(() => { clearActiveRunId('conv_1', 'run_1', storage); }).not.toThrow();
   });
 
   it('treats null storage as a safe no-op', () => {
     expect(loadRunState('run_1', null)).toBeNull();
-    expect(() => saveRunState(runState(), null)).not.toThrow();
-    expect(() => deleteRunState('run_1', null)).not.toThrow();
+    expect(() => { saveRunState(runState(), null); }).not.toThrow();
+    expect(() => { deleteRunState('run_1', null); }).not.toThrow();
     expect(getActiveRunId('conv_1', null)).toBeNull();
-    expect(() => setActiveRunId('conv_1', 'run_1', null)).not.toThrow();
-    expect(() => clearActiveRunId('conv_1', 'run_1', null)).not.toThrow();
+    expect(() => { setActiveRunId('conv_1', 'run_1', null); }).not.toThrow();
+    expect(() => { clearActiveRunId('conv_1', 'run_1', null); }).not.toThrow();
     expect(loadConversationRunIds('conv_1', null)).toEqual([]);
-    expect(() => saveConversationRunIds('conv_1', ['run_1'], null)).not.toThrow();
+    expect(() => { saveConversationRunIds('conv_1', ['run_1'], null); }).not.toThrow();
     expect(loadQuestionAnswers(null)).toEqual({});
-    expect(() => saveQuestionAnswers({}, null)).not.toThrow();
+    expect(() => { saveQuestionAnswers({}, null); }).not.toThrow();
   });
 
   it('deletes only the requested run key', () => {

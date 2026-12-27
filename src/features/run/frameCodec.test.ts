@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { SseEvent } from '../../lib/sse';
 import { decodeSseFrame, decodeStreamEvent, parseFrameId } from './frameCodec';
 
-function sse(frame: { id?: string; data: string }): SseEvent {
+function sse(frame: { id?: string | undefined; data: string }): SseEvent {
   return { event: 'message', data: frame.data, id: frame.id, retry: undefined };
 }
 
@@ -134,7 +134,7 @@ describe('decodeSseFrame', () => {
   });
 
   it('drops frames without a usable id', () => {
-    expect(decodeSseFrame(sse({ id: undefined, data: '{"type":"task_ended"}' }))).toBeNull();
+    expect(decodeSseFrame(sse({ data: '{"type":"task_ended"}' }))).toBeNull();
     expect(decodeSseFrame(sse({ id: '', data: '{"type":"task_ended"}' }))).toBeNull();
     expect(decodeSseFrame(sse({ id: 'abc', data: '{"type":"task_ended"}' }))).toBeNull();
     expect(decodeSseFrame(sse({ id: '-3', data: '{"type":"task_ended"}' }))).toBeNull();

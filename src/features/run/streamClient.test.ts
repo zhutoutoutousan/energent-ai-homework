@@ -69,7 +69,7 @@ function fakeFetch(response: Response): { fetchImpl: typeof fetch; calls: FetchC
     calls.push({ url: urlOf(input), init });
     return Promise.resolve(response);
   };
-  return { fetchImpl: mock as unknown as typeof fetch, calls };
+  return { fetchImpl: mock, calls };
 }
 
 async function rejection(promise: Promise<void>): Promise<unknown> {
@@ -94,7 +94,7 @@ afterEach(() => {
 describe('streamTaskEvents request construction', () => {
   it('sends GET with SSE headers, cache no-store and cursor in query and Last-Event-ID', async () => {
     const { fetchImpl, calls } = fakeFetch(streamingResponse([]));
-    await streamTaskEvents('task_1', { fetchImpl, lastEventId: 7 });
+    await streamTaskEvents('task_1', { fetchImpl, lastEventId: 7, onFrame: vi.fn() });
     expect(calls).toHaveLength(1);
     expect(calls[0]?.url).toBe(apiUrl(endpoints.taskEvents('task_1', '7')));
     expect(calls[0]?.init?.method).toBe('GET');
@@ -105,7 +105,7 @@ describe('streamTaskEvents request construction', () => {
 
   it('includes cursor 0 in both query and header', async () => {
     const { fetchImpl, calls } = fakeFetch(streamingResponse([]));
-    await streamTaskEvents('task_1', { fetchImpl, lastEventId: 0 });
+    await streamTaskEvents('task_1', { fetchImpl, lastEventId: 0, onFrame: vi.fn() });
     const url = new URL(calls[0]?.url ?? '');
     expect(url.pathname.endsWith('/api/tasks/task_1/events')).toBe(true);
     expect(url.searchParams.get('last_event_id')).toBe('0');
@@ -115,19 +115,24 @@ describe('streamTaskEvents request construction', () => {
   it('omits the cursor when lastEventId is null, undefined or negative', async () => {
     for (const lastEventId of [null, undefined, -1, -100]) {
       const { fetchImpl, calls } = fakeFetch(streamingResponse([]));
-      await streamTaskEvents('task_1', { fetchImpl, lastEventId });
+      await streamTaskEvents(
+        'task_1',
+        lastEventId === undefined
+          ? { fetchImpl, onFrame: vi.fn() }
+          : { fetchImpl, lastEventId, onFrame: vi.fn() },
+      );
       const url = new URL(calls[0]?.url ?? '');
       expect(url.searchParams.has('last_event_id')).toBe(false);
       expect(calls[0]?.init?.headers).toEqual({ Accept: 'text/event-stream' });
     }
     const omitted = fakeFetch(streamingResponse([]));
-    await streamTaskEvents('task_1', { fetchImpl: omitted.fetchImpl });
+    await streamTaskEvents('task_1', { fetchImpl: omitted.fetchImpl, onFrame: vi.fn() });
     expect(new URL(omitted.calls[0]?.url ?? '').searchParams.has('last_event_id')).toBe(false);
   });
 
   it('encodes the task id in the path', async () => {
     const { fetchImpl, calls } = fakeFetch(streamingResponse([]));
-    await streamTaskEvents('a/b c', { fetchImpl });
+    await streamTaskEvents('a/b c', { fetchImpl, onFrame: vi.fn() });
     const url = new URL(calls[0]?.url ?? '');
     expect(url.pathname.endsWith('/api/tasks/a%2Fb%20c/events')).toBe(true);
   });
@@ -135,7 +140,7 @@ describe('streamTaskEvents request construction', () => {
   it('forwards the abort signal untouched', async () => {
     const controller = new AbortController();
     const { fetchImpl, calls } = fakeFetch(streamingResponse([]));
-    await streamTaskEvents('task_1', { fetchImpl, signal: controller.signal });
+    await streamTaskEvents('task_1', { fetchImpl, signal: controller.signal, onFrame: vi.fn() });
     expect(calls[0]?.init?.signal).toBe(controller.signal);
   });
 
@@ -356,6 +361,7 @@ describe('streamTaskEvents error handling', () => {
 
   it('rejects with the abort reason when the signal aborts during fetch', async () => {
     const controller = new AbortController();
+    const abortError = Object.assign(new Error('The operation was aborted.'), { name: 'AbortError' });
     let observedSignal: AbortSignal | null | undefined;
     const mock = (_input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
       observedSignal = init?.signal;
@@ -363,7 +369,7 @@ describe('streamTaskEvents error handling', () => {
         init?.signal?.addEventListener(
           'abort',
           () => {
-            reject(init.signal?.reason ?? new Error('aborted'));
+            reject(abortError);
           },
           { once: true },
         );
@@ -374,6 +380,7 @@ describe('streamTaskEvents error handling', () => {
     expect(observedSignal).toBe(controller.signal);
     controller.abort();
     const observed = await rejection(pending);
+    expect(observed).toBe(abortError);
     expect(observed).toMatchObject({ name: 'AbortError' });
   });
 

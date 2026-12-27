@@ -160,7 +160,7 @@ describe('DetailsPanel', () => {
     expect(within(subagents).getByText('Running')).toBeInTheDocument();
   });
 
-  it('shows the completed last run with a deterministic duration and closed stream', async () => {
+  it('shows the completed last run with a deterministic duration and closed stream', () => {
     useRunStore.setState({
       runs: {
         run_done: runState({
@@ -187,7 +187,7 @@ describe('DetailsPanel', () => {
     expect(streamValue(panel)).toBe('Closed');
   });
 
-  it('shows failed and cancelled last runs with their labels', async () => {
+  it('shows failed and cancelled last runs with their labels', () => {
     useRunStore.setState({
       runs: {
         run_fail: runState({
@@ -229,7 +229,7 @@ describe('DetailsPanel', () => {
     expect(within(cancelledPanel).getByTestId('details-run-label')).toHaveTextContent('Run stopped by you');
   });
 
-  it('shows a pending run as Starting', async () => {
+  it('shows a pending run as Starting', () => {
     useRunStore.setState({
       runs: {
         run_pending: runState({
@@ -251,7 +251,7 @@ describe('DetailsPanel', () => {
     expect(streamValue(panel)).toBe('Connecting');
   });
 
-  it('prefers the active run over the last finished run', async () => {
+  it('prefers the active run over the last finished run', () => {
     const now = Date.now();
     useRunStore.setState({
       runs: {
@@ -281,7 +281,7 @@ describe('DetailsPanel', () => {
     expect(within(panel).getByTitle('run_active')).toBeInTheDocument();
   });
 
-  it('shows the last finished run when there is no active run', async () => {
+  it('shows the last finished run when there is no active run', () => {
     useRunStore.setState({
       runs: {
         run_done: runState({

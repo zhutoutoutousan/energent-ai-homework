@@ -251,7 +251,7 @@ describe('useConversationTimeline', () => {
     );
     expect(texts).toEqual(['Hello', 'Server reply', 'Overlay only']);
     expect(result.current.runIds).toEqual(['run_1']);
-    expect(result.current.runs['run_1']?.runId).toBe('run_1');
+    expect(result.current.runs.run_1?.runId).toBe('run_1');
     expect(result.current.activeRunId).toBe('run_1');
     expect(result.current.activeRun?.runId).toBe('run_1');
     expect(result.current.lastRun?.runId).toBe('run_1');

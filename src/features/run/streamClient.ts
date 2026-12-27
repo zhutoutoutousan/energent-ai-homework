@@ -13,7 +13,7 @@ import { decodeSseFrame, type StreamFrame } from './frameCodec';
  * ------------------------------------------------------------------------- */
 
 export interface StreamTaskOptions {
-  lastEventId?: number | null;
+  lastEventId?: number | null | undefined;
   signal?: AbortSignal | undefined;
   onOpen?: () => void;
   onFrame: (frame: StreamFrame) => void;

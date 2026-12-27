@@ -21,12 +21,11 @@ import type { RunState } from '../features/run/streamReducer';
 /** Builds a wire event with the defaults the zod schema would produce. */
 export function wireEvent(partial: Partial<WireEvent> & { type: string }): WireEvent {
   return {
-    type: partial.type,
+    ...partial,
     text: partial.text ?? '',
     action: partial.action,
     tool_use_id: partial.tool_use_id,
     message_id: partial.message_id ?? '',
-    ...partial,
   };
 }
 

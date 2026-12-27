@@ -61,7 +61,7 @@ describe('ChatPanel', () => {
     router.get(eventsPath('task_draft_1'), () =>
       sseResponse([sseFrame(1, { type: 'task_ended' })]),
     );
-    const onSubmitted = vi.fn();
+    const onSubmitted = vi.fn<(id: string) => void>();
 
     renderWithProviders(<ChatPanel conversationId="draft_abc" onSubmitted={onSubmitted} />);
     // Give resume/history effects a chance to run; neither should hit the network.
