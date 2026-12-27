@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useRef } from 'react';
 import type { DeliverableFile } from '../events/timelineTypes';
 import { ErrorBoundary } from '../../components/ErrorBoundary';
 import { cn } from '../../lib/cn';
+import { isSafeUrl } from '../../lib/url';
 import { canPreview, isImageKind, KIND_META } from './kindMeta';
 
 const ModelViewer3D = lazy(() => import('./ModelViewer3D'));
@@ -19,6 +20,7 @@ export function FilePreviewDialog({ file, onClose }: FilePreviewDialogProps) {
   const meta = KIND_META[file.kind];
   const Icon = meta.icon;
   const previewable = canPreview(file);
+  const safeUrl = isSafeUrl(file.url);
 
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -41,7 +43,19 @@ export function FilePreviewDialog({ file, onClose }: FilePreviewDialogProps) {
   }, []);
 
   let body;
-  if (!previewable) {
+  if (!safeUrl) {
+    body = (
+      <div className="flex flex-col items-center gap-2 px-6 py-12 text-center" data-testid="preview-unsafe-url">
+        <p className="text-sm font-medium">This file link can't be opened safely</p>
+        <p className="max-w-sm text-xs text-muted-foreground">
+          Only http(s) links can be opened, downloaded or previewed. The delivered value is shown below as plain text.
+        </p>
+        <p className="max-w-full break-all rounded-lg bg-muted/60 px-2.5 py-1.5 font-mono text-[11px] text-foreground/90">
+          {file.url}
+        </p>
+      </div>
+    );
+  } else if (!previewable) {
     body = (
       <div className="flex flex-col items-center gap-2 px-6 py-12 text-center">
         <span className={cn('grid h-12 w-12 place-items-center rounded-2xl', meta.tint)} aria-hidden="true">
@@ -122,25 +136,29 @@ export function FilePreviewDialog({ file, onClose }: FilePreviewDialogProps) {
               {file.description ? ` · ${file.description}` : ''}
             </p>
           </div>
-          <a
-            href={file.url}
-            target="_blank"
-            rel="noreferrer"
-            title={`Open original ${file.name}`}
-            data-testid="preview-open-original"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-medium transition-colors hover:bg-muted"
-          >
-            <ExternalLink size={13} aria-hidden="true" /> Open
-          </a>
-          <a
-            href={file.url}
-            download={file.name}
-            title={`Download ${file.name}`}
-            data-testid="preview-download"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-medium transition-colors hover:bg-muted"
-          >
-            <Download size={13} aria-hidden="true" /> Download
-          </a>
+          {safeUrl ? (
+            <>
+              <a
+                href={file.url}
+                target="_blank"
+                rel="noreferrer"
+                title={`Open original ${file.name}`}
+                data-testid="preview-open-original"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-medium transition-colors hover:bg-muted"
+              >
+                <ExternalLink size={13} aria-hidden="true" /> Open
+              </a>
+              <a
+                href={file.url}
+                download={file.name}
+                title={`Download ${file.name}`}
+                data-testid="preview-download"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-medium transition-colors hover:bg-muted"
+              >
+                <Download size={13} aria-hidden="true" /> Download
+              </a>
+            </>
+          ) : null}
           <button
             ref={closeRef}
             type="button"
