@@ -1,0 +1,57 @@
+{
+  "$comment": "Sanitized hook wiring used by the agent team's Qoder workspace. Personal automation hooks, local paths and credentials from the original local settings are intentionally omitted. Paths are repo-relative placeholders.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/gates/privacy_gate.py",
+            "timeout": 10,
+            "purpose": "Block outward or repo-writing commands whose payload contains local paths, tokens, session IDs, emails or names beyond the author line."
+          },
+          {
+            "type": "command",
+            "command": "python scripts/gates/claim_gate.py",
+            "timeout": 10,
+            "purpose": "Fail if an edit touches a file currently claimed by another agent in the claim ledger (prevents collisions between parallel workers)."
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node hub/checks.mjs --quiet",
+            "timeout": 30,
+            "purpose": "Re-run the local hub consistency gate after edits so the digital twin never drifts from reality."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node hub/relay/context.mjs",
+            "timeout": 10,
+            "purpose": "Inject the current team state (roles, open QA issues, claimed files) into each agent prompt so every chat works from the same facts."
+          }
+        ]
+      }
+    ]
+  },
+  "automations": [
+    {
+      "name": "QA round — break the app, file issues, verify fixes",
+      "schedule": { "kind": "every", "everyMs": 10800000 },
+      "outputMode": "merged",
+      "purpose": "Each run executes one full QA round per qa/ISSUE-PROTOCOL.md: scanner swarm, adversarial probing, dedupe, file GitHub issues, verify open ones, append qa/rounds.json."
+    }
+  ]
+}
