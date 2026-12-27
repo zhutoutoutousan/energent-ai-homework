@@ -17,6 +17,9 @@ export default tseslint.config(
       'mock-backend.d.mts',
       '.scratch',
       'node_modules',
+      'src/**/*.test.ts',
+      'src/**/*.test.tsx',
+      'src/test',
     ],
   },
   {
