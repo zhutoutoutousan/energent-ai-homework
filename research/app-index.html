@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>/*
+ * Unsupported-browser gate — inline, classic (non-module) script.
+ *
+ * Injected into the <head> of every tenant index.html at build time (see
+ * `browserGatePlugin` in vite.config.ts). It runs BEFORE the app bundle and entirely
+ * independently of it, so the "update your browser" notice still shows even on browsers
+ * too old to parse/run the ES-module bundle (the industry-standard placement).
+ *
+ * The app is built on Tailwind CSS v4 (Chrome/Edge 111+, Safari 16.4+, Firefox 128+)
+ * and ships un-polyfilled ES2022; on older engines it can't run — e.g. PostHog's bundled
+ * web-vitals calls Array.prototype.at() on boot and crashes (PostHog issue 019c0f67).
+ *
+ * Deliberately ES5 + old-browser-safe: var/function, string concatenation, no Tailwind /
+ * modern CSS (no color-mix/oklch/@property, no flex `gap`, no `inset` shorthand) so it
+ * renders on the very browsers it targets.
+ */
+(function () {
+  function isSupported() {
+    try {
+      // ES2022 runtime our bundle/deps use un-polyfilled (Chrome 92+, Safari 15.4+).
+      if (typeof Array.prototype.at !== 'function') return false;
+      var css = window.CSS;
+      if (!css || typeof css.supports !== 'function') return false;
+      // Core Tailwind v4 dependencies (its floor: Chrome 111+, Safari 16.4+, Firefox 128+).
+      // color-mix() shipped earlier (Chrome 111, Safari 16.2, Firefox 113)...
+      if (!css.supports('color', 'color-mix(in srgb, red, blue)')) return false;
+      // ...so also require @property (Properties & Values API, via CSSPropertyRule), which
+      // is the binding constraint on Firefox (128+) and Safari (16.4+). Without this,
+      // Firefox 113–127 and Safari 16.2–16.3 would wrongly pass despite Tailwind v4 breaking.
+      if (typeof window.CSSPropertyRule !== 'function') return false;
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function isForced() {
+    
+    return false;
+  }
+
+  if (!isForced() && isSupported()) return;
+
+  // Tell the app bundle (if it manages to load at all) not to mount.
+  window.__APP_UNSUPPORTED__ = true;
+
+  var STYLES =
+    '#unsupported-browser-notice{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;background:#f1f5f9;color:#0f172a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;}' +
+    '#unsupported-browser-notice .ubn-card{box-sizing:border-box;width:100%;max-width:460px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:40px 32px;text-align:center;box-shadow:0 12px 32px rgba(15,23,42,0.10);}' +
+    '#unsupported-browser-notice .ubn-icon{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;margin-bottom:20px;border-radius:50%;background:#eff6ff;color:#2563eb;}' +
+    '#unsupported-browser-notice .ubn-icon svg{width:30px;height:30px;}' +
+    '#unsupported-browser-notice .ubn-title{margin:0 0 10px;font-size:22px;font-weight:600;color:#0f172a;}' +
+    '#unsupported-browser-notice .ubn-text{margin:0 0 24px;font-size:15px;color:#475569;}' +
+    '#unsupported-browser-notice .ubn-browsers{margin:0 0 22px;font-size:0;}' +
+    '#unsupported-browser-notice .ubn-browsers a{display:inline-block;margin:5px;padding:9px 16px;border:1px solid #e2e8f0;border-radius:10px;font-size:14px;font-weight:500;color:#0f172a;text-decoration:none;background:#ffffff;}' +
+    '#unsupported-browser-notice .ubn-browsers a:hover{background:#f8fafc;border-color:#cbd5e1;}' +
+    '#unsupported-browser-notice .ubn-versions{margin:0;font-size:12.5px;color:#94a3b8;}' +
+    '@media (prefers-color-scheme:dark){' +
+    '#unsupported-browser-notice{background:#0b1120;color:#e2e8f0;}' +
+    '#unsupported-browser-notice .ubn-card{background:#1e293b;border-color:#334155;box-shadow:0 12px 32px rgba(0,0,0,0.35);}' +
+    '#unsupported-browser-notice .ubn-icon{background:#172554;color:#60a5fa;}' +
+    '#unsupported-browser-notice .ubn-title{color:#f1f5f9;}' +
+    '#unsupported-browser-notice .ubn-text{color:#94a3b8;}' +
+    '#unsupported-browser-notice .ubn-browsers a{background:#1e293b;border-color:#334155;color:#e2e8f0;}' +
+    '#unsupported-browser-notice .ubn-browsers a:hover{background:#273449;border-color:#475569;}' +
+    '#unsupported-browser-notice .ubn-versions{color:#64748b;}' +
+    '}';
+
+  var HTML =
+    '<div class="ubn-card" role="alert">' +
+    '<span class="ubn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span>' +
+    '<h1 class="ubn-title">Your browser is out of date</h1>' +
+    '<p class="ubn-text">This app needs a modern browser to run correctly. Please update your browser, or switch to a recent version of one of these:</p>' +
+    '<div class="ubn-browsers">' +
+    '<a href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer">Chrome</a>' +
+    '<a href="https://www.microsoft.com/edge" target="_blank" rel="noopener noreferrer">Edge</a>' +
+    '<a href="https://www.apple.com/safari/" target="_blank" rel="noopener noreferrer">Safari</a>' +
+    '<a href="https://www.mozilla.org/firefox/" target="_blank" rel="noopener noreferrer">Firefox</a>' +
+    '</div>' +
+    '<p class="ubn-versions">Recommended: Chrome 111+ &nbsp;&middot;&nbsp; Edge 111+ &nbsp;&middot;&nbsp; Safari 16.4+ &nbsp;&middot;&nbsp; Firefox 128+</p>' +
+    '</div>';
+
+  function mount() {
+    if (document.getElementById('unsupported-browser-notice')) return;
+
+    var style = document.createElement('style');
+    style.type = 'text/css';
+    style.appendChild(document.createTextNode(STYLES));
+    (
+      document.head ||
+      document.getElementsByTagName('head')[0] ||
+      document.documentElement
+    ).appendChild(style);
+
+    var container = document.createElement('div');
+    container.id = 'unsupported-browser-notice';
+    container.innerHTML = HTML;
+
+    // Clear the app root so a half-rendered/broken UI can't show behind the notice.
+    var root = document.getElementById('root');
+    if (root) root.innerHTML = '';
+    (document.body || document.documentElement).appendChild(container);
+  }
+
+  // Injected in <head>, so <body>/#root usually don't exist yet — defer until they do.
+  if (document.body) {
+    mount();
+  } else if (document.addEventListener) {
+    document.addEventListener('DOMContentLoaded', mount);
+  } else {
+    window.onload = mount;
+  }
+})();
+</script>
+
+    <meta charset="UTF-8" />
+    <!-- Meta Tags -->
+    <meta
+      name="description"
+      content="Discover Energent.ai, the most accurate AI data analysis tool for turning raw data into insights. Our no-code platform outperforms frontier models like ChatGPT by +7% in accuracy for complex data analysis and document extraction. Try it free."
+    />
+    <meta
+      name="keywords"
+      content="AI agent, automation, desktop AI, data extraction, contract parsing, AI assistant, workflow automation, enterprise AI, data analysis tool, AI data analysis, no-code data analysis"
+    />
+    <meta name="author" content="Energent.ai" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://app.energent.ai/" />
+    <meta property="og:title" content="AI Data Analysis Tool | Energent.ai" />
+    <meta
+      property="og:description"
+      content="Discover Energent.ai, the most accurate AI data analysis tool for turning raw data into insights. Our no-code platform outperforms frontier models like ChatGPT by +7% in accuracy for complex data analysis and document extraction. Try it free."
+    />
+    <meta property="og:image" content="https://app.energent.ai/screenshot.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://app.energent.ai/" />
+    <meta property="twitter:title" content="AI Data Analysis Tool | Energent.ai" />
+    <meta
+      property="twitter:description"
+      content="Discover Energent.ai, the most accurate AI data analysis tool for turning raw data into insights. Our no-code platform outperforms frontier models like ChatGPT by +7% in accuracy for complex data analysis and document extraction. Try it free."
+    />
+    <meta property="twitter:image" content="https://app.energent.ai/screenshot.png" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://app.energent.ai/" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg?v=2" />
+    <link rel="icon" href="/favicon/favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png?v=2" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- Theme Colors -->
+    <meta name="theme-color" content="#F4F7FA" />
+    <script>
+      // Apply theme immediately to prevent flash of wrong theme
+      (function () {
+        try {
+          var theme = localStorage.getItem('energent-ui-theme') || 'system';
+          var isDark =
+            theme === 'dark' ||
+            (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0F172A');
+          } else {
+            document.documentElement.classList.add('light');
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <title>AI Data Analysis Tool | Energent.ai</title>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://energent.ai/#organization",
+            "name": "Energent.ai",
+            "url": "https://energent.ai",
+            "logo": "https://app.energent.ai/favicon/favicon-96x96.png",
+            "foundingDate": "2024",
+            "description": "Energent.ai specializes in AI-powered data analysis and automated workflows for turning raw data into insights.",
+            "sameAs": ["https://x.com/cambioml", "https://www.linkedin.com/company/cambioml"]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://energent.ai/#software",
+            "name": "Energent.ai",
+            "operatingSystem": "Web",
+            "applicationCategory": "BusinessApplication",
+            "url": "https://app.energent.ai",
+            "description": "Energent.ai is the most accurate AI data analysis tool for turning raw data into insights. No-code platform that outperforms frontier models by +7% in accuracy.",
+            "publisher": { "@id": "https://energent.ai/#organization" },
+            "offers": [
+              {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+                "name": "Free"
+              },
+              {
+                "@type": "Offer",
+                "name": "Starter",
+                "priceSpecification": {
+                  "@type": "UnitPriceSpecification",
+                  "price": "20",
+                  "priceCurrency": "USD",
+                  "referenceQuantity": {
+                    "@type": "QuantitativeValue",
+                    "value": "1",
+                    "unitCode": "MON"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
+                "name": "Pro",
+                "priceSpecification": {
+                  "@type": "UnitPriceSpecification",
+                  "price": "50",
+                  "priceCurrency": "USD",
+                  "referenceQuantity": {
+                    "@type": "QuantitativeValue",
+                    "value": "1",
+                    "unitCode": "MON"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://energent.ai/#kimi",
+            "name": "Kimi Kong",
+            "jobTitle": "Co-founder & CTO",
+            "worksFor": { "@id": "https://energent.ai/#organization" },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Stanford University"
+            },
+            "description": "Former AI Researcher at Google DeepMind specializing in Gemini's agentic systems. Expert in AI for large data processing.",
+            "sameAs": ["https://www.linkedin.com/in/kimikong"],
+            "knowsAbout": [
+              "Artificial Intelligence",
+              "Large Data Processing",
+              "Machine Learning Systems"
+            ]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://energent.ai/#rachel",
+            "name": "Rachel Hu",
+            "jobTitle": "Co-founder & CEO",
+            "worksFor": { "@id": "https://energent.ai/#organization" },
+            "alumniOf": [
+              { "@type": "CollegeOrUniversity", "name": "UC Berkeley" },
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "University of Waterloo"
+              }
+            ],
+            "description": "Forbes 30 Under 30 (2024) honoree and former AI Scientist at AWS. Co-creator of D2L.ai.",
+            "sameAs": ["https://www.linkedin.com/in/rachelhu"],
+            "knowsAbout": ["AI Science", "Quantitative Research", "Deep Learning Education"]
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-BGT-l3yM.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-SwKbqUFj.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-analytics-Ckka1KDl.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-univerjs-DmKg4dvX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-motion-C7Fp0_Cq.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-docx-CaBK2g5Q.js">
+    <link rel="stylesheet" crossorigin href="/assets/vendor-react-pFT3cZrL.css">
+    <link rel="stylesheet" crossorigin href="/assets/vendor-univerjs-Bg0IPgE4.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-DmYYhnCU.css">
+  </head>
+
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
