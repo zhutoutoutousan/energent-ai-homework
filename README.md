@@ -9,6 +9,9 @@ histories, subagent cards, output files, 3D model preview, with the three metric
 
 ![The hub as digital twin of the development process — overview](docs/media/hub-overview.png)
 
+![Hub tour — Overview → Live agents → Backlog & claims → QA loop → Build & PR autonomy](docs/media/hub-tour.gif)
+*Animated tour of the real hub (captured 2026-12-27): overview, live agents, backlog + claim map, QA loop, build & PR autonomy.*
+
 The workspace was run like a small company: a coordinator, one long-lived agent chat per domain
 (assessment · UX research · implementation · QA · repo & delivery · learning) sharing one canonical
 fact layer (a single canon file), disposable sub-agents for verification, and automated gates wiring
