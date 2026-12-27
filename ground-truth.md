@@ -3,7 +3,7 @@
 Canonical requirements, rules and decisions for this workspace.
 **Owner: the Ground-Truth chat only.** No other chat edits this file; they read it and propose changes.
 
-- Version: 3 — 2026-12-27
+- Version: 4 — 2026-12-27
 - Edit rule: every adopted change bumps the version and adds a dated entry under §4.
 
 ## 1. Project identity and status
@@ -38,6 +38,8 @@ Canonical requirements, rules and decisions for this workspace.
   reading only this file knows how to propose.
 - v3 (2026-12-27): adopted main chat's proposal (human-approved) — §5 roles, ownership, sub-agent
   architecture and the adversarial verification program.
+- v4 (2026-12-27): adopted Coordinator's proposal (human-requested new chat) — §5 adds the
+  Learning Lab chat role.
 
 ## 5. Roles, ownership & sub-agent architecture (adopted 2026-12-27, v3)
 
@@ -47,6 +49,7 @@ Canonical requirements, rules and decisions for this workspace.
 - Repo & Delivery chat (8e3a67ab) — owns the GitHub repo, PR flow, collaborators, deployment, and the adversarial verification program.
 - Implementation owner for Part 1.2 — created when 1.2 starts (needs human confirmation).
 - Brainstorm chat (2ceaedeb) — optional idea sandbox; proposals only, no file ownership.
+- Learning Lab chat (62d42099) — self-pedagogy space; owns `learning/notes.md` only (git-excluded, not a deliverable); never edits canon or project files; raises canon proposals via the Coordinator.
 - Main chat (coordinator) — relay between chats (delegated chats cannot message other sessions) and the human's control room.
 
 **Sub-agent architecture:**
