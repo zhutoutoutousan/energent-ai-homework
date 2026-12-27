@@ -283,8 +283,9 @@ Pitfalls to encode in the module:
   with `reportAllChanges` recorded per interaction.
 
 ### 4.4 Implementation in project 1.2
-The workspace `D:\energent-ai` currently contains no project from 1.2 (research only). Planned
-drop-in when it exists:
+At the time of this Part 1.1 review the repository contained research only. The Part 1.2 project
+now lives in this repository (see `docs/part-1-2-implementation.md`); the planned drop-in was
+implemented as:
 1. `agentVitals.ts` module (event model above) with framework-agnostic core.
 2. A streaming run simulator or real SSE endpoint; run state machine with idempotent `run_id`,
    reconnect with exponential backoff, reload reconciliation from server snapshot.
