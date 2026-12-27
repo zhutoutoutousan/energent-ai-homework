@@ -8,25 +8,28 @@ Generated 2026-12-27 from `research/competitor-benchmark.csv` (merged, deduped, 
 
 | | |
 |---|---|
-| Products | **141 unique** (149 raw rows − 8 same-product duplicates merged across categories; 0 schema errors; Energent.ai excluded) |
+| Products | **141 benchmark entries** (149 raw rows − 8 cross-file duplicate pairs merged; 0 schema errors). Counting unit = one entry per deduped product name (loose name key), so a brand family can contribute several entries (e.g. ChatGPT Work and ChatGPT Dots). Energent.ai itself is not present in the dataset (anchored exclusion rule, verified 0 rows). |
 | Categories | 7 (see below) |
-| Source hosts cited in rows | 125 |
-| Confidence (researcher-assigned) | high 48 · medium 86 · low 7 |
-| Method | Desk research per product: product site, docs/changelog, review round-ups (2025–2026). No product was logged into. Cells are 5–25 word structured observations, RFC-4180 CSV, 13 columns. |
+| Source hosts cited in rows | 124 |
+| Confidence (researcher-assigned) | high 54 · medium 80 · low 7 |
+| Unsourced rows | 9 rows are memory-only and explicitly marked `unsourced (no URL captured)` (6 medium, 3 low); every other row carries at least one source URL, enforced by validation |
+| Method | Desk research per product: product site, docs/changelog, review round-ups (2025–2026). No product was logged into. Cells are typically 5–25-word structured observations in an RFC-4180-style CSV (LF line endings), 13 columns. Mobile support is a heuristic keyword classification (`mobileClassifier` in the summary), approximate. |
 
 | Category | N | Representative products |
 |---|---|---|
-| AI Data Analysis & Analytics Assistants | 32 | Julius, ChatGPT Data Analysis, Claude Analysis/Artifacts, Hex, Deepnote, Zerve, ThoughtSpot Spotter, Databricks Genie, Snowflake Intelligence, Powerdrill Bloom, Zenlytic, Sigma |
+| AI Data Analysis & Analytics Assistants | 31 | Julius, ChatGPT Data Analysis, Hex, Deepnote, ThoughtSpot Spotter, Tableau Pulse, Databricks Genie, Snowflake Intelligence, Powerdrill Bloom, Zenlytic, Sigma |
 | Workflow Automation & Agent Builders | 28 | AI by Zapier, Make, n8n, Gumloop, Lindy, Relevance AI, Dify, CrewAI, LangGraph Platform, Retool Agents, Agentforce, Temporal, Windmill, Trigger.dev, Inngest, Mastra |
-| General-Purpose AI Agent Workspaces | 21 | ChatGPT (Work, Dots), Perplexity Computer, Manus, Genspark, Flowith, Skywork, Kimi, MiniMax Agent, Zhipu AutoGLM, Doubao, Grok Bot, Microsoft 365 Copilot (Cowork/Autopilot), Fellou, Abacus AI, Hark, Kōhai, Suna/Kortix, Meta Muse, NotebookLM, OpenClaw, Hermes Agent |
+| General-Purpose AI Agent Workspaces | 29 | ChatGPT (Work, Dots), Claude (Cowork/Duet), Gemini (Tasks), Manus, Genspark, Fellou, Qwen Chat, Mistral Vibe, TRAE 轻量版 (formerly Coze Space), MiniMax Agent, Meta Muse, NotebookLM, Kōhai |
 | Coding Agents & IDE Agent Panels | 18 | GitHub Copilot, Cursor, Claude Code, OpenAI Codex, Devin, Replit Agent, Google Jules, Kiro, Cline, OpenHands, Sourcegraph Amp, JetBrains Junie |
-| Browser & Computer-Use Agents | 15 | ChatGPT agent, ChatGPT Atlas, Claude for Chrome, Manus, Genspark Super Agent, Fellou, Perplexity Comet, Browser Use, Skyvern, Browserbase |
-| AI Task & Project Management | 15 | Motion, Reclaim, Morgen, Todoist, ClickUp Brain, Asana AI, Notion AI, Linear Agent, monday Magic, Taskade, Saner.AI, Tana |
+| AI Task & Project Management | 14 | Motion, Reclaim, Morgen, Todoist, ClickUp Brain, Asana AI, Linear Agent, monday Magic, Taskade, Saner.AI, Tana |
 | Agent Observability & Eval Tooling | 12 | LangSmith, Langfuse, Arize Phoenix, Braintrust, AgentOps, Helicone, W&B Weave, Confident AI, Comet Opik, Galileo, LangWatch, Datadog LLM Observability |
+| Browser & Computer-Use Agents | 9 | ChatGPT Atlas, Claude for Chrome, Anthropic Computer Use API, Browser Use, Skyvern, Amazon Nova Act, UI-TARS Desktop, Browserbase, Simular Sai |
 
-Merged duplicates (same product researched by two agents, richer surface kept): ChatGPT agent →
-ChatGPT Work, Claude Analysis → Claude, Gemini agent → Gemini (Tasks), Perplexity Comet, Manus,
-Genspark Super Agent, Notion AI, Fellou.
+Merged duplicates (same loose product name researched by two agents; the higher-confidence row is
+kept, ties broken by the richer row — all 8 kept rows are the General-Purpose entries):
+ChatGPT agent → ChatGPT (ChatGPT Work), Claude Analysis → Claude (incl. Cowork and Duet),
+Gemini agent → Gemini (Tasks in Gemini, Spark), Perplexity Comet, Manus, Genspark Super Agent →
+Genspark (Super Agent), Notion AI → Notion AI Agents, Fellou.
 
 ## 2. How often does each UX pattern appear?
 
@@ -37,26 +40,27 @@ mention, so read these as relative prevalence, not exact market share.
 | Pattern | Products | % of 141 |
 |---|---|---|
 | Share / team collaboration / workspace | 107 | 75.9% |
-| Templates / gallery / starter prompts | 93 | 66.0% |
-| Artifacts / deliverables / exports | 73 | 51.8% |
-| **Plan, step, timeline or execution trace shown** | **62** | **44.0%** |
-| **Approval gate / human-in-the-loop / permissions** | **54** | **38.3%** |
+| Templates / gallery / starter prompts | 91 | 64.5% |
+| Artifacts / deliverables / exports | 74 | 52.5% |
+| **Plan, step, timeline or execution trace shown** | **59** | **41.8%** |
+| **Approval gate / human-in-the-loop / permissions** | **55** | **39.0%** |
 | Code or notebook as output | 49 | 34.8% |
 | **Background / long-running / scheduled runs** | **36** | **25.5%** |
-| Browser / computer-use surface | 33 | 23.4% |
-| Streaming output | 30 | 21.3% |
-| **Verification / audit / validation** | **27** | **19.1%** |
-| Persistent memory | 21 | 14.9% |
-| Usage / cost transparency | 18 | 12.8% |
-| Citations / sources / lineage | 17 | 12.1% |
-| Multi-agent / orchestration | 17 | 12.1% |
-| Pause / resume / steer / cancel | 14 | 9.9% |
+| Browser / computer-use surface | 35 | 24.8% |
+| Streaming output | 29 | 20.6% |
+| **Verification / audit / validation** | **26** | **18.4%** |
+| Persistent memory | 22 | 15.6% |
+| Usage / cost transparency | 20 | 14.2% |
+| Multi-agent / orchestration | 18 | 12.8% |
+| Citations / sources / lineage | 14 | 9.9% |
+| Pause / resume / steer / cancel | 13 | 9.2% |
 | Human handoff / escalation | 8 | 5.7% |
-| Voice input | 5 | 3.5% |
-| Notifications / alerts | 4 | 2.8% |
+| Voice input | 4 | 2.8% |
+| Notifications / alerts | 3 | 2.1% |
 
-Mobile support (from the `mobile_support` column): native app 60 · responsive web only 43 ·
-none/unknown 28 · other 10.
+Mobile support (heuristic classification of the `mobile_support` column; negation- and
+uncertainty-aware, approximate): native app 50 · responsive web only 38 · none/unknown 48 ·
+other 5.
 
 ## 3. Best practices found (with exemplars)
 
@@ -112,7 +116,7 @@ Zenlytic "cites figures back to source tables and governed metric definitions"; 
 Snowflake, Metabase, Databricks AI/BI Genie show the generated SQL; Hex/Deepnote/Quadratic expose
 editable code cells; Actian grounds on a semantic knowledge graph; Powerdrill links charts to
 source data; coding agents deliver a **PR / diff** as the review artifact; Skywork/Mistral Vibe
-Deep Research reports carry citations. Verification/audit appears in 19.1% of rows, almost always
+Deep Research reports carry citations. Verification/audit appears in 18.4% of rows, almost always
 as "SQL/code is visible", "tests pass", or a supervising/verifier agent: **Meta Muse** runs a
 separate **Sentinel** supervising agent with a full audit trail; **MiniMax Agent Teams** include a
 **verifier** role; Kōhai keeps an audit trail of every action. Closest analogues — but **none
@@ -128,7 +132,8 @@ prompts). Energent already has the Skill picker (Featured/Saved/Gallery) and fil
 matches the norm.
 
 ### G. Mobile is a real secondary surface
-60/141 have a native app, 43 more are responsive web only. Prompting and monitoring runs from a
+In the heuristic split, 50/141 have a native app, 38 more are responsive web only, 48 are
+none/unknown and 5 other. Prompting and monitoring runs from a
 phone is expected (Claude Code Remote Control, Grok Bot, Manus via cloud). For Energent this
 reinforces RUM segmentation by device and a resumable run view that works on mobile Safari (16.4+
 per the browser gate).
@@ -148,12 +153,12 @@ is the right level of tooling rather than adopting an LLM observability platform
 
 | Benchmark signal | Implication for the review |
 |---|---|
-| Plan/step/timeline visible in 44.0% of products; Hex/Deepnote show plans in analysis; Fellou lets you edit the plan mid-run; Energent has a Plan toggle and multi-step Complex runs | First visible *subtask* is the perceived-latency event → **Metric 1: Time to First Visible Progress**, with an optimistic-echo sub-metric (≤100 ms local paint, p75 TTFP ≤ 1 s broadband / ≤ 2.5 s Slow-4G cold) |
+| Plan/step/timeline visible in 41.8% of products; Hex/Deepnote show plans in analysis; Fellou lets you edit the plan mid-run; Energent has a Plan toggle and multi-step Complex runs | First visible *subtask* is the perceived-latency event → **Metric 1: Time to First Visible Progress**, with an optimistic-echo sub-metric (≤100 ms local paint, p75 TTFP ≤ 1 s broadband / ≤ 2.5 s Slow-4G cold) |
 | 25.5% background/long-running; peers invest in durability (Manus, Genspark, Amp, Claude Code RC, M365 Cowork, Trigger.dev, LangGraph, Temporal) but few data-analysis peers have multi-day resumable jobs | Energent's multi-day cloud job is a differentiator that only pays off if the client reliably re-attaches → **Metric 2: Run Completion Rate (client-observed) + Resume Integrity** (≥98% terminal success, 100% re-attach without duplicates, resync p75 ≤ 5 s) |
-| Streaming (21.3%) + embedded spreadsheets + claim-marked Audit two-panel report + live timelines all render on the main thread; app boots ≥4.4 MB compressed incl. Univer | Typing follow-ups, editing plans, inspecting claims and pressing **Stop** must stay fluent → **Metric 3: INP p75 ≤ 200 ms during active runs**; guardrails LCP p75 ≤ 2.5 s (cold, Slow 4G mobile) and CLS p75 ≤ 0.1 |
-| Approval gates in 38.3%; interruption/take-over in peers (watch mode, pause, permission cards, checkpoints) | Stop/cancel must never wait on streaming work; every interruption should be attributable in the event model (`run_terminal{outcome: cancelled}`) |
-| Verification/audit in 19.1%; closest peers are supervising/verifier agents (Meta Muse Sentinel, MiniMax verifier), none with a claim-level re-derivation report | Audit is the trust differentiator; treat its render as an INP/CLS-sensitive surface; optional follow-up metric: Audit report time-to-first-claim |
-| Mobile: 60 native / 43 responsive web | Segment every metric by device class; include mobile 390×844 4× CPU in the lab protocol |
+| Streaming (20.6%) + embedded spreadsheets + claim-marked Audit two-panel report + live timelines all render on the main thread; app boots ≥4.4 MB compressed incl. Univer | Typing follow-ups, editing plans, inspecting claims and pressing **Stop** must stay fluent → **Metric 3: INP p75 ≤ 200 ms during active runs**; guardrails LCP p75 ≤ 2.5 s (cold, Slow 4G mobile) and CLS p75 ≤ 0.1 |
+| Approval gates in 39.0%; interruption/take-over in peers (watch mode, pause, permission cards, checkpoints) | Stop/cancel must never wait on streaming work; every interruption should be attributable in the event model (`run_terminal{outcome: cancelled}`) |
+| Verification/audit in 18.4%; closest peers are supervising/verifier agents (Meta Muse Sentinel, MiniMax verifier), none with a claim-level re-derivation report | Audit is the trust differentiator; treat its render as an INP/CLS-sensitive surface; optional follow-up metric: Audit report time-to-first-claim |
+| Mobile: 50 native / 38 responsive web / 48 none-or-unknown / 5 other (heuristic) | Segment every metric by device class; include mobile 390×844 4× CPU in the lab protocol |
 | Observability tools measure server spans, Datadog adds RUM correlation | Instrument at the client: `performance.mark` + double-rAF paint, web-vitals attribution → PostHog; report p50/p75/p95 |
 
 ## 5. Recommended approach for the Task page (design + instrumentation checklist)
@@ -181,7 +186,13 @@ is the right level of tooling rather than adopting an LLM observability platform
 
 ## 6. Caveats
 - Desk research only (no logged-in sessions), vendor-written docs and third-party round-ups;
-  row confidence is recorded in the CSV (7 low-confidence rows, mostly memory-based).
+  row confidence is recorded in the CSV (7 low-confidence rows; 9 rows are memory-only and marked
+  `unsourced (no URL captured)` — 6 medium, 3 low).
+- "141 entries" is a normalized-name count: brand families can contribute several entries
+  (ChatGPT Work/Dots; Claude; Gemini; Trae vs TRAE 轻量版), so it is a map of the market rather
+  than a strict corporate count.
+- The mobile split comes from a keyword classifier that resolves negation, uncertainty,
+  desktop-only and "mobile app is separate" phrasing, but it is still heuristic (approximate).
 - Keyword pattern counts under-count features that exist but aren't written in the 5–25-word cells
   (e.g., "interrupt" folded into prose), and "share/team/workspace" is broad (75.9% overstates
   rich collaboration). Use them for relative ranking only.
