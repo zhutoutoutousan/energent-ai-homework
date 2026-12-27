@@ -1,5 +1,5 @@
 /** Normalizes a Vite `base` to a leading- and trailing-slash path ("/" stays "/"). */
-function normalizeBase(base: string): string {
+export function normalizeBase(base: string): string {
   const trimmed = base.trim();
   if (trimmed === '' || trimmed === '/') return '/';
   const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
