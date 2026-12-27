@@ -1,0 +1,407 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Class-based dark mode driven by `energent-ui-theme` (light | dark | system). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: var(--font-sans);
+  --font-outfit: var(--font-outfit);
+  --font-mono: var(--font-mono);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 24%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Scrollbars that match the captured app's calm surfaces. */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--muted-foreground) 35%, transparent) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
+    border-radius: 9999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@keyframes ev-shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+@keyframes ev-pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes ev-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes ev-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ev-skeleton {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--muted-foreground) 10%, transparent) 0%,
+    color-mix(in srgb, var(--muted-foreground) 22%, transparent) 40%,
+    color-mix(in srgb, var(--muted-foreground) 10%, transparent) 80%
+  );
+  background-size: 800px 100%;
+  animation: ev-shimmer 1.6s linear infinite;
+  border-radius: 6px;
+}
+
+.ev-pulse-dot {
+  animation: ev-pulse-dot 1.2s ease-in-out infinite;
+}
+
+.ev-caret > :last-child::after {
+  content: '';
+  display: inline-block;
+  width: 0.5ch;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: ev-blink 1s steps(1) infinite;
+}
+
+.ev-fade-up {
+  animation: ev-fade-up 160ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-skeleton,
+  .ev-pulse-dot,
+  .ev-caret > :last-child::after,
+  .ev-fade-up {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Markdown rendering (sanitized HTML produced by src/lib/markdown.ts)
+ * ------------------------------------------------------------------------- */
+.ev-markdown {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+.ev-markdown > :first-child {
+  margin-top: 0;
+}
+.ev-markdown > :last-child {
+  margin-bottom: 0;
+}
+.ev-markdown p {
+  margin: 0.55em 0;
+}
+.ev-markdown h1,
+.ev-markdown h2,
+.ev-markdown h3,
+.ev-markdown h4 {
+  font-family: var(--font-outfit);
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 1.1em 0 0.45em;
+  color: var(--foreground);
+}
+.ev-markdown h1 {
+  font-size: 1.25rem;
+}
+.ev-markdown h2 {
+  font-size: 1.1rem;
+}
+.ev-markdown h3 {
+  font-size: 1rem;
+}
+.ev-markdown ul,
+.ev-markdown ol {
+  margin: 0.5em 0;
+  padding-left: 1.35em;
+}
+.ev-markdown ul {
+  list-style: disc;
+}
+.ev-markdown ol {
+  list-style: decimal;
+}
+.ev-markdown li {
+  margin: 0.22em 0;
+}
+.ev-markdown li::marker {
+  color: var(--muted-foreground);
+}
+.ev-markdown a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ev-markdown strong {
+  font-weight: 600;
+}
+.ev-markdown blockquote {
+  margin: 0.7em 0;
+  padding: 0.15em 0 0.15em 0.9em;
+  border-left: 3px solid color-mix(in srgb, var(--primary) 55%, transparent);
+  color: var(--muted-foreground);
+}
+.ev-markdown hr {
+  margin: 1.1em 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+.ev-markdown code:not(pre code) {
+  padding: 0.12em 0.38em;
+  border-radius: 5px;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  font-size: 0.86em;
+}
+.ev-markdown pre {
+  margin: 0.7em 0;
+  overflow-x: auto;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 0.85rem 1rem;
+  font-size: 12.5px;
+  line-height: 1.6;
+  border: 1px solid color-mix(in srgb, #334155 70%, transparent);
+}
+.ev-markdown pre code {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  font-size: inherit;
+}
+.ev-code-block {
+  margin: 0.7em 0;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, #334155 70%, transparent);
+  background: #0f172a;
+}
+.ev-code-block .ev-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.3rem 0.5rem 0.3rem 0.9rem;
+  background: #1e293b;
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ev-code-block .ev-code-head button {
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #cbd5e1;
+  background: transparent;
+  cursor: pointer;
+}
+.ev-code-block .ev-code-head button:hover {
+  background: #334155;
+  color: #fff;
+}
+.ev-code-block .ev-code-head button[data-copied='true'] {
+  color: #86efac;
+  border-color: #166534;
+}
+.ev-code-block pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.ev-markdown table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0.7em 0;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.ev-markdown th,
+.ev-markdown td {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+.ev-markdown th {
+  background: var(--muted);
+  font-weight: 600;
+}
+.ev-markdown input[type='checkbox'] {
+  margin-right: 0.35em;
+  vertical-align: -0.1em;
+}
+
+/* highlight.js token palette (dark code surface in both themes) */
+.hljs-comment,
+.hljs-quote {
+  color: #94a3b8;
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-section {
+  color: #93c5fd;
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-addition {
+  color: #86efac;
+}
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet {
+  color: #fdba74;
+}
+.hljs-title,
+.hljs-title\\.function_,
+.hljs-title\\.class_ {
+  color: #fcd34d;
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-type {
+  color: #c4b5fd;
+}
+.hljs-built_in,
+.hljs-name {
+  color: #67e8f9;
+}
+.hljs-meta {
+  color: #f0abfc;
+}
+.hljs-deletion {
+  color: #fca5a5;
+}

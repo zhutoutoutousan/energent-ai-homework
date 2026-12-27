@@ -1,0 +1,145 @@
+/* ---------------------------------------------------------------------------
+ * Energent design tokens — extracted from the captured app.energent.ai stylesheet
+ * (hub/design/tokens.json, captured 2026-12-27 from index-DmYYhnCU.css).
+ * Light values are the defaults on :root; dark values override under `.dark`
+ * (the html element receives `.dark` / `.light` via the `energent-ui-theme` key).
+ * ------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/open-sans-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('/fonts/open-sans-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('/fonts/open-sans-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('/fonts/open-sans-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('/fonts/outfit-700.woff2') format('woff2');
+}
+
+:root,
+.light {
+  --background: #fafafa;
+  --foreground: #09090b;
+  --card: #fff;
+  --card-foreground: #09090b;
+  --popover: #fff;
+  --popover-foreground: #09090b;
+  --primary: #2860dd;
+  --primary-foreground: #fff;
+  --secondary: #e2e8f0;
+  --secondary-foreground: #1e293b;
+  --muted: #f1f5f9;
+  --muted-foreground: #5a6a81;
+  --accent: #f1f5f9;
+  --accent-foreground: #0f172a;
+  --destructive: #ef4444;
+  --destructive-foreground: #fff;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #3b82f6;
+  --chart-1: #3b82f6;
+  --chart-2: #8b5cf6;
+  --chart-3: #ec4899;
+  --chart-4: #f59e0b;
+  --chart-5: #10b981;
+  --success: #00c032;
+  --success-foreground: #0c140c;
+  --warning: #ffc249;
+  --warning-foreground: #292010;
+  --info: #5fa7ff;
+  --info-foreground: #0f171f;
+  --sidebar: #f4f7fa;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-primary: #171717;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #edf2f8;
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-outfit: 'Outfit', 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 0.75rem;
+  --shadow-2xs: 0px 4px 8px -2px #0206170d;
+  --shadow-xs: 0px 4px 8px -2px #0206170d;
+  --shadow-sm: 0px 4px 8px -2px #0206171a, 0px 1px 2px -3px #0206171a;
+  --shadow: 0px 4px 8px -2px #0206171a, 0px 1px 2px -3px #0206171a;
+  --shadow-md: 0px 4px 8px -2px #0206171a, 0px 2px 4px -3px #0206171a;
+  --shadow-lg: 0px 4px 8px -2px #0206171a, 0px 4px 6px -3px #0206171a;
+  --shadow-xl: 0px 4px 8px -2px #0206171a, 0px 8px 10px -3px #0206171a;
+  --shadow-2xl: 0px 4px 8px -2px #02061740;
+}
+
+.dark {
+  --background: #0f172a;
+  --foreground: #e2e8f0;
+  --card: #1e293b;
+  --card-foreground: #e2e8f0;
+  --popover: #0f172a;
+  --popover-foreground: #e2e8f0;
+  --primary: #3b82f6;
+  --primary-foreground: #fff;
+  --secondary: #334155;
+  --secondary-foreground: #e2e8f0;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #334155;
+  --accent-foreground: #f8fafc;
+  --destructive: #7f1d1d;
+  --destructive-foreground: #f8fafc;
+  --border: #334155;
+  --input: #1e293b;
+  --ring: #3b82f6;
+  --chart-1: #3b82f6;
+  --chart-2: #8b5cf6;
+  --chart-3: #ec4899;
+  --chart-4: #f59e0b;
+  --chart-5: #10b981;
+  --success: #2dd047;
+  --success-foreground: #eaf6ea;
+  --warning: #cd9200;
+  --warning-foreground: #f9f1e3;
+  --info: #8cc1ff;
+  --info-foreground: #e8f3ff;
+  --sidebar: var(--background);
+  --sidebar-foreground: #94a3b8;
+  --sidebar-primary: #3b82f6;
+  --sidebar-primary-foreground: #fff;
+  --sidebar-accent: #21293a;
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --shadow-2xs: 0px 4px 8px -2px #02061740;
+  --shadow-xs: 0px 4px 8px -2px #02061740;
+  --shadow-sm: 0px 4px 8px -2px #02061780, 0px 1px 2px -3px #02061780;
+  --shadow: 0px 4px 8px -2px #02061780, 0px 1px 2px -3px #02061780;
+  --shadow-md: 0px 4px 8px -2px #02061780, 0px 2px 4px -3px #02061780;
+  --shadow-lg: 0px 4px 8px -2px #02061780, 0px 4px 6px -3px #02061780;
+  --shadow-xl: 0px 4px 8px -2px #02061780, 0px 8px 10px -3px #02061780;
+  --shadow-2xl: 0px 4px 8px -2px #020617;
+}
