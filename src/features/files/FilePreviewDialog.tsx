@@ -15,14 +15,21 @@ interface FilePreviewDialogProps {
 /** In-app preview for delivered files. Originals always link out to the CDN URL. */
 export function FilePreviewDialog({ file, onClose }: FilePreviewDialogProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
   const meta = KIND_META[file.kind];
   const Icon = meta.icon;
   const previewable = canPreview(file);
 
   useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  // Mount-only: focus the close button once per open and keep the Escape listener
+  // stable so parent re-renders (fresh inline onClose, run-clock ticks) never re-focus it.
+  useEffect(() => {
     closeRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape') onCloseRef.current();
     };
     window.addEventListener('keydown', onKeyDown);
     const previousOverflow = document.body.style.overflow;
@@ -31,7 +38,7 @@ export function FilePreviewDialog({ file, onClose }: FilePreviewDialogProps) {
       window.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = previousOverflow;
     };
-  }, [onClose]);
+  }, []);
 
   let body;
   if (!previewable) {

@@ -108,6 +108,23 @@ describe('FilePreviewDialog', () => {
     expect(onClose).toHaveBeenCalledTimes(3);
   });
 
+  it('does not steal focus back to Close when the parent re-renders with a new onClose', () => {
+    const file = deliverableFile({ id: 'd7', name: 'render.png', kind: 'png' });
+    const { rerender } = render(<FilePreviewDialog file={file} onClose={() => undefined} />);
+    const open = screen.getByTestId('preview-open-original');
+    open.focus();
+    expect(document.activeElement).toBe(open);
+
+    const latestOnClose = vi.fn();
+    for (let tick = 0; tick < 3; tick += 1) {
+      rerender(<FilePreviewDialog file={file} onClose={tick === 2 ? latestOnClose : () => undefined} />);
+      expect(document.activeElement).toBe(open);
+    }
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(latestOnClose).toHaveBeenCalledTimes(1);
+  });
+
   it('focuses the close button on mount and locks body scroll until unmount', () => {
     document.body.style.overflow = '';
     const { unmount } = render(
