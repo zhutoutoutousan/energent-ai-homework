@@ -55,9 +55,9 @@ which PR criteria were met. Screenshots of the real hub, captured on 2026-12-27:
 |---|---|
 | ![hub backlog](docs/media/hub-backlog.png) | ![hub build/policy](docs/media/hub-build.png) |
 
-| QA loop (labels, rounds, issue protocol) | Live Task page preview |
+| QA loop (labels, rounds, issue protocol) | Live Task page preview (local-only) |
 |---|---|
-| ![hub qa](docs/media/hub-qa.png) | ![hub live app](docs/media/hub-live-app.png) |
+| ![hub qa](docs/media/hub-qa.png) | The built Task page runs locally and is embedded in the hub Live task page tab with captured telemetry (console, network, memory/perf). Not committed as a screenshot — run `npm run dev` or `npm run preview` to open it. |
 
 **How the pieces connect (the short version):**
 
