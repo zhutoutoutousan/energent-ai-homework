@@ -20,6 +20,7 @@ import {
 import { useId, useState } from 'react';
 import { cn } from '../../../lib/cn';
 import { formatDuration } from '../../../lib/format';
+import { isSafeUrl } from '../../../lib/url';
 import type { ToolItem, ToolStatus } from '../../events/timelineTypes';
 
 const ACTION_ICONS: Record<string, LucideIcon> = {
@@ -165,14 +166,24 @@ export function ToolActivityRow({ item }: { item: ToolItem }) {
             </div>
           ) : null}
           {item.url !== undefined ? (
-            <a
-              href={item.url}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex max-w-full truncate text-xs font-medium text-primary hover:underline"
-            >
-              {item.url}
-            </a>
+            isSafeUrl(item.url) ? (
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex max-w-full truncate text-xs font-medium text-primary hover:underline"
+              >
+                {item.url}
+              </a>
+            ) : (
+              <span
+                data-testid="tool-url-unsafe"
+                title={item.url}
+                className="inline-flex max-w-full truncate font-mono text-xs text-muted-foreground"
+              >
+                {item.url}
+              </span>
+            )
           ) : null}
           {!hasDetails ? (
             <p className="text-muted-foreground">

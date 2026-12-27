@@ -71,6 +71,24 @@ describe('ToolActivityRow', () => {
     expect(link).toHaveAttribute('target', '_blank');
   });
 
+  it('renders an unsafe tool URL as plain text instead of a link', async () => {
+    const user = userEvent.setup();
+    render(
+      <ToolActivityRow
+        item={toolItem({
+          id: 'tool:unsafe',
+          action: 'present',
+          label: 'Present',
+          url: 'javascript:alert(1)',
+        })}
+      />,
+    );
+    await user.click(screen.getByTestId('tool-toggle'));
+    const panel = screen.getByTestId('tool-details');
+    expect(panel.querySelectorAll('a[href]')).toHaveLength(0);
+    expect(screen.getByTestId('tool-url-unsafe')).toHaveTextContent('javascript:alert(1)');
+  });
+
   it('renders the failed state with red styling and error text', async () => {
     const user = userEvent.setup();
     render(
