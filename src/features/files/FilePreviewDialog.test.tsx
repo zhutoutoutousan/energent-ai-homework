@@ -108,6 +108,41 @@ describe('FilePreviewDialog', () => {
     expect(onClose).toHaveBeenCalledTimes(3);
   });
 
+  it.each(['javascript:alert(1)', 'data:image/svg+xml,<svg onload=alert(1)>'])(
+    'renders unsafe URL %s as plain text and leaves it out of href and src attributes',
+    (url) => {
+      render(
+        <FilePreviewDialog
+          file={deliverableFile({ id: 'd-unsafe', name: 'render.png', kind: 'png', url })}
+          onClose={() => undefined}
+        />,
+      );
+      const dialog = screen.getByTestId('file-preview-dialog');
+      expect(dialog.querySelectorAll('[href], [src]')).toHaveLength(0);
+      expect(screen.queryByTestId('preview-image')).toBeNull();
+      expect(screen.queryByTestId('preview-open-original')).toBeNull();
+      expect(screen.queryByTestId('preview-download')).toBeNull();
+      expect(screen.getByTestId('preview-unsafe-url')).toHaveTextContent(url);
+    },
+  );
+
+  it('skips the 3D viewer when a step file has an unsafe URL', () => {
+    render(
+      <FilePreviewDialog
+        file={deliverableFile({
+          id: 'd-unsafe-step',
+          name: 'bracket.step',
+          kind: 'step',
+          url: 'vbscript:msgbox(1)',
+        })}
+        onClose={() => undefined}
+      />,
+    );
+    expect(screen.getByTestId('preview-unsafe-url')).toHaveTextContent('vbscript:msgbox(1)');
+    expect(screen.queryByTestId('model-viewer-stub')).toBeNull();
+    expect(screen.queryByTestId('model-viewer-fallback')).toBeNull();
+  });
+
   it('focuses the close button on mount and locks body scroll until unmount', () => {
     document.body.style.overflow = '';
     const { unmount } = render(

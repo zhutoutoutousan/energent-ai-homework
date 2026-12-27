@@ -1,6 +1,7 @@
 import { Download, ExternalLink, Eye } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '../../../lib/cn';
+import { isSafeUrl } from '../../../lib/url';
 import type { FileItem } from '../../events/timelineTypes';
 import { FilePreviewDialog } from '../../files/FilePreviewDialog';
 import { canPreview, KIND_META } from '../../files/kindMeta';
@@ -12,6 +13,7 @@ export function OutputFileCard({ item }: { item: FileItem }) {
   const meta = KIND_META[file.kind];
   const Icon = meta.icon;
   const previewable = canPreview(file);
+  const safeUrl = isSafeUrl(file.url);
 
   return (
     <>
@@ -47,27 +49,39 @@ export function OutputFileCard({ item }: { item: FileItem }) {
                 <span className="hidden sm:inline">Preview</span>
               </button>
             ) : null}
-            <a
-              href={file.url}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`Open original ${file.name}`}
-              title={`Open original ${file.name}`}
-              data-testid="file-open"
-              className="grid h-8 w-8 place-items-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              <ExternalLink size={14} aria-hidden="true" />
-            </a>
-            <a
-              href={file.url}
-              download={file.name}
-              aria-label={`Download ${file.name}`}
-              title={`Download ${file.name}`}
-              data-testid="file-download"
-              className="grid h-8 w-8 place-items-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              <Download size={14} aria-hidden="true" />
-            </a>
+            {safeUrl ? (
+              <>
+                <a
+                  href={file.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Open original ${file.name}`}
+                  title={`Open original ${file.name}`}
+                  data-testid="file-open"
+                  className="grid h-8 w-8 place-items-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                >
+                  <ExternalLink size={14} aria-hidden="true" />
+                </a>
+                <a
+                  href={file.url}
+                  download={file.name}
+                  aria-label={`Download ${file.name}`}
+                  title={`Download ${file.name}`}
+                  data-testid="file-download"
+                  className="grid h-8 w-8 place-items-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                >
+                  <Download size={14} aria-hidden="true" />
+                </a>
+              </>
+            ) : (
+              <span
+                data-testid="file-url-unsafe"
+                title={file.url}
+                className="max-w-40 truncate font-mono text-[10.5px] text-muted-foreground"
+              >
+                {file.url}
+              </span>
+            )}
           </div>
         </div>
         <p className="truncate border-t border-border/50 bg-muted/25 px-4 py-1.5 font-mono text-[10.5px] text-muted-foreground/90" title={file.path}>

@@ -47,6 +47,24 @@ describe('OutputFileCard', () => {
     expect(download).toHaveAttribute('download', 'render.png');
   });
 
+  it.each(['javascript:alert(1)', 'data:image/svg+xml,<svg onload=alert(1)>'])(
+    'renders an unsafe deliverable URL (%s) as plain text with no open or download links',
+    (url) => {
+      const file = deliverableFile({
+        id: 'tool:present:unsafe',
+        name: 'render.png',
+        kind: 'png',
+        url,
+      });
+      render(<OutputFileCard item={fileItem({ id: 'file:unsafe', file })} />);
+      const card = screen.getByTestId('file-card');
+      expect(screen.queryByTestId('file-open')).toBeNull();
+      expect(screen.queryByTestId('file-download')).toBeNull();
+      expect(card.querySelectorAll('a[href]')).toHaveLength(0);
+      expect(screen.getByTestId('file-url-unsafe')).toHaveTextContent(url);
+    },
+  );
+
   it.each<FileKind>(['png', 'step', '3mf'])('shows a Preview button for %s files', (kind) => {
     const name = `output.${kind}`;
     render(
