@@ -12,13 +12,31 @@ export interface StartMockOptions {
   onUnhandledRequest?: 'bypass' | 'warn' | 'error';
 }
 
-/** Opaque fixture bundle produced by `remoteFixtures()` and consumed by `createHandlers()`. */
+/** One shared run as returned by a fixtures provider (`run()`). */
+export interface MockFixtureRun {
+  key: string;
+  shareId?: string;
+  conversationId: string;
+  title?: string;
+  meta?: Record<string, unknown>;
+  index?: Record<string, unknown>;
+  events: unknown[];
+  subagentCallIds?: string[];
+  /** Raw wire events for one sub-agent call. */
+  subagent?: (callId: string) => unknown[] | undefined | Promise<unknown[] | undefined>;
+}
+
+/**
+ * Fixture bundle consumed by `createHandlers()`. Only `manifest` and `run` are
+ * required; when `page` / `index` / `events` are omitted the handlers fall back
+ * to history pagination and the run's own `events`.
+ */
 export interface MockFixtures {
-  readonly manifest: () => Promise<unknown>;
-  readonly run: (key: string) => Promise<unknown>;
-  readonly page: (...args: unknown[]) => Promise<unknown>;
-  readonly index: (...args: unknown[]) => Promise<unknown>;
-  readonly events: (...args: unknown[]) => Promise<unknown>;
+  readonly manifest: () => unknown | Promise<unknown>;
+  readonly run: (idOrKey: string) => MockFixtureRun | undefined | Promise<MockFixtureRun | undefined>;
+  readonly page?: (...args: unknown[]) => unknown | Promise<unknown>;
+  readonly index?: (...args: unknown[]) => unknown | Promise<unknown>;
+  readonly events?: (...args: unknown[]) => unknown | Promise<unknown>;
 }
 
 export interface CreateHandlersOptions {

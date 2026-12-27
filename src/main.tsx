@@ -5,7 +5,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { startMock } from '../mock-backend.mjs';
 import { App } from './App';
 import { routerBasename } from './app/basePath';
-import { startMockAtSubpath } from './app/mockRuntime';
+import { startDemoMock } from './app/mockRuntime';
 import { queryClient } from './app/queryClient';
 import { agentVitals } from './metrics';
 import { initWebVitals } from './metrics/webVitals';
@@ -38,8 +38,9 @@ const mockOptions = speed === undefined ? {} : { speed };
 // The official mock backend (vendored `mock-backend.mjs`, MSW service worker under
 // the hood) must be serving before the first request and the first render. Root
 // builds keep the vendored `startMock()`; sub-path builds (GitHub Pages) start the
-// same handlers with the service worker registered under `base`.
-const mockReady = base === '/' ? startMock(mockOptions) : startMockAtSubpath(base, mockOptions);
+// same handlers with the service worker registered under `base` and a clearly
+// labelled SYNTHETIC demo fixture set instead of the CORS-locked upstream fixtures.
+const mockReady = base === '/' ? startMock(mockOptions) : startDemoMock(base, mockOptions);
 
 void mockReady
   .catch((error: unknown) => {
