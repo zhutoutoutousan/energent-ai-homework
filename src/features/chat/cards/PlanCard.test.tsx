@@ -130,10 +130,10 @@ describe('PlanCard', () => {
       />,
     );
     const items = screen.getAllByRole('listitem');
-    expect(within(items[0] as HTMLElement).getByText('high')).toBeInTheDocument();
-    expect(within(items[1] as HTMLElement).getByText('medium')).toBeInTheDocument();
-    expect(within(items[2] as HTMLElement).getByText('low')).toBeInTheDocument();
-    expect(within(items[3] as HTMLElement).queryByText('someday')).toBeNull();
+    expect(within(mustGet(items, 0)).getByText('high')).toBeInTheDocument();
+    expect(within(mustGet(items, 1)).getByText('medium')).toBeInTheDocument();
+    expect(within(mustGet(items, 2)).getByText('low')).toBeInTheDocument();
+    expect(within(mustGet(items, 3)).queryByText('someday')).toBeNull();
     expect(items[0]).toHaveTextContent('1.');
   });
 

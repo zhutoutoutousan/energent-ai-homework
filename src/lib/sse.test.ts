@@ -194,13 +194,20 @@ describe('SseParser properties', () => {
         fc.array(FRAME_ARB, { maxLength: 6 }),
         fc.array(fc.nat(), { maxLength: 10 }),
         (frames, rawPositions) => {
-          const wire = frames.map((frame) => encodeSseFrame(frame)).join('');
+          const wire = frames
+            .map((frame) =>
+              encodeSseFrame(
+                frame.event === undefined
+                  ? { id: frame.id, data: frame.data }
+                  : { id: frame.id, event: frame.event, data: frame.data },
+              ),
+            )
+            .join('');
           const whole = parseSse(wire);
           const expected = frames.map((frame) =>
             message(frame.data, {
               event: frame.event ?? 'message',
               id: String(frame.id),
-              retry: undefined,
             }),
           );
           expect(whole).toEqual(expected);

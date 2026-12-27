@@ -75,7 +75,7 @@ describe('ChatTimeline', () => {
     expect(props.onSelectSuggestion).toHaveBeenCalledWith(
       'Design a robotic dog that can climb stairs. Propose the leg mechanism and a build plan.',
     );
-    await user.click(buttons[3] as HTMLElement);
+    await user.click(mustGet(buttons, 3));
     expect(props.onSelectSuggestion).toHaveBeenCalledWith(
       'Summarize warranty claims from the dealer spreadsheets and highlight the top three failure modes.',
     );

@@ -93,7 +93,7 @@ export class FetchRouter {
     this.calls.push(request);
     for (let i = this.routes.length - 1; i >= 0; i -= 1) {
       const route = this.routes[i];
-      if (route && route.method === request.method && route.matches(url)) {
+      if (route?.method === request.method && route.matches(url)) {
         return await route.handler(request, url);
       }
     }

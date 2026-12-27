@@ -27,7 +27,7 @@ function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 }
 
-function hangingFetch(onAbort: 'reject'): FetchMock {
+function hangingFetch(): FetchMock {
   return (_input, init) =>
     new Promise<Response>((_resolve, reject) => {
       const signal = init?.signal;
@@ -320,7 +320,7 @@ describe('api request functions', () => {
 
   it('times out hung requests via fake timers and marks them TIMEOUT', async () => {
     vi.useFakeTimers();
-    stubFetch(hangingFetch('reject'));
+    stubFetch(hangingFetch());
     const promise = api.listConversations({ timeoutMs: 250 });
     const assertion = expect(promise).rejects.toMatchObject({
       code: 'TIMEOUT',
@@ -342,7 +342,7 @@ describe('api request functions', () => {
 
   it('maps external aborts to a non-retryable ABORTED ApiError', async () => {
     const controller = new AbortController();
-    stubFetch(hangingFetch('reject'));
+    stubFetch(hangingFetch());
     const promise = api.listConversations({ signal: controller.signal });
     controller.abort();
     await expect(promise).rejects.toMatchObject({
@@ -355,7 +355,7 @@ describe('api request functions', () => {
   it('handles an already-aborted signal before fetching', async () => {
     const controller = new AbortController();
     controller.abort();
-    const mock = stubFetch(hangingFetch('reject'));
+    const mock = stubFetch(hangingFetch());
     await expect(api.listConversations({ signal: controller.signal })).rejects.toMatchObject({
       code: 'ABORTED',
       retryable: false,

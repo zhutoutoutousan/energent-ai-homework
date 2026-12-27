@@ -74,7 +74,7 @@ describe('MessageBubble', () => {
     );
     const copy = screen.getByRole('button', { name: 'Copy code' });
     expect(copy).toBeInTheDocument();
-    expect(container.querySelector('code')?.textContent.trim()).toBe('const x = 1;');
+    expect(container.querySelector('code')?.textContent?.trim()).toBe('const x = 1;');
     // Clipboard API is absent in jsdom — click must not throw.
     await user.click(copy);
   });

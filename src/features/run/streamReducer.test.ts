@@ -305,7 +305,7 @@ describe('finalizeRun', () => {
   ];
 
   it('sets terminal fields, clears buffer, finalizes streaming and clears pending echoes', () => {
-    const initial = { ...baseState(items), buffer: { 5: { type: 'task_ended' } }, pending: true };
+    const initial = { ...baseState(items), buffer: { 5: { type: 'task_ended' as const } }, pending: true };
     const finished = finalizeRun(initial, 'failed', { error: 'boom', errorCode: 'E1', now: 999 });
     expect(finished.status).toBe('failed');
     expect(finished.error).toBe('boom');
