@@ -17,6 +17,7 @@ Deeper material:
 - `research/competitor-benchmark.csv` — **141-product UI/UX benchmark** (7 categories, 125 source hosts)
 - `research/benchmark-synthesis.md` — what the 141 products do best and how it shaped the metrics
 - `research/benchmark-summary.json` + `research/analyze_benchmark.mjs` — reproducible stats
+- `docs/process.md` — how this workspace was run (roles, collaboration model, verification program, decision log)
 
 ---
 
